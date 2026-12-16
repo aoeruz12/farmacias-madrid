@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmacias Madrid — Alta especialidad a tu alcance</title>
+  <link rel="icon" href="static/img/logos/logo-madrid-sin-fondo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{ --marino:#092D62; --corp:#0757A6; --elec:#0879C9; --gold:#F5B914; --bg:#F4F7FB; --verde:#079B78; }
+    *{ font-family:'Inter',sans-serif; }
+    body{ background:var(--bg); color:var(--marino); }
+    .gradient-blue{ background:linear-gradient(135deg,var(--marino),var(--corp),var(--elec)); }
+    .card{ background:#fff; border-radius:1rem; box-shadow:0 4px 20px rgba(9,45,98,.08); }
+    .btn-gold{ background:var(--gold); color:var(--marino); font-weight:800; border-radius:9999px; }
+    .btn-blue{ background:var(--corp); color:#fff; font-weight:700; border-radius:9999px; }
+    .pill-green{ background:#E6F7F2; color:var(--verde); font-weight:700; }
+    .no-scrollbar::-webkit-scrollbar{ display:none; }
+    .no-scrollbar{ scrollbar-width:none; }
+  </style>
+</head>
+<body class="pb-24">
+
+<!-- HEADER -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="sticky top-0 z-50 bg-white shadow-md">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <!-- Botón menú: solo rayitas azul marino sobre blanco -->
+      <button class="p-2 text-[#092D62] hover:opacity-70 transition">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+      <!-- Logo -->
+      <img src="static/img/logos/logo-madrid.png" alt="Farmacias Madrid" class="h-11 w-auto">
+    </div>
+    <div class="flex items-center gap-2">
+      <!-- Buscador como botón normal -->
+      <button id="btn-header-search" class="px-3 py-2 rounded-lg bg-[#092D62] text-white text-xs font-bold flex items-center gap-1 shadow hover:opacity-90 transition">
+        <i data-lucide="search" class="w-4 h-4"></i> Buscar
+      </button>
+      <!-- Campana igual que el botón de menú -->
+      <button class="p-2 text-[#092D62] relative hover:opacity-70 transition">
+        <i data-lucide="bell" class="w-6 h-6"></i>
+        <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="search-panel" class="hidden bg-[#092D62] text-white px-4 py-3 shadow-lg">
+  <div class="max-w-6xl mx-auto flex items-center gap-2">
+    
+    <input id="search-panel-input" type="text" placeholder="Buscar medicamentos..." class="flex-1 rounded-lg px-3 py-2 text-sm text-[#092D62]" />
+    <button id="search-panel-btn" class="btn-gold px-4 py-2 text-sm">Buscar</button>
+    <button id="search-panel-close" class="p-2 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+</div>
+
+
+<!-- CARRUSEL PRINCIPAL -->
+<section class="relative w-full mt-0 px-0">
+  <div id="carousel" class="relative w-full aspect-[2.5/1] bg-[#092D62] overflow-hidden"></div>
+  
+</section>
+
+
+
+
+<!-- SERVICIOS -->
+<section class="max-w-6xl mx-auto px-4 py-6">
+  <div class="flex items-center gap-2 mb-1">
+    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
+    <h2 class="text-xl font-black">Nuestros Servicios</h2>
+  </div>
+  <p class="text-sm text-slate-500 mb-4">Soluciones integrales para tu negocio</p>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="card p-4 flex items-start gap-3"><i data-lucide="headset" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Asesoría Integral</p><p class="text-xs text-slate-500">Acompañamiento experto</p></div></div>
+    <div class="card p-4 flex items-start gap-3"><i data-lucide="bar-chart-3" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Información de Mercado</p><p class="text-xs text-slate-500">Datos y análisis del sector</p></div></div>
+    <div class="card p-4 flex items-start gap-3"><i data-lucide="map-pin" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Catálogo Nacional</p><p class="text-xs text-slate-500">Encuentra productos en todo México</p></div></div>
+    <div class="card p-4 flex items-start gap-3"><i data-lucide="shield-check" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Compra Segura</p><p class="text-xs text-slate-500">Transacciones confiables</p></div></div>
+  </div>
+</section>
+
+<!-- DESTACADOS -->
+<section class="max-w-6xl mx-auto px-4 py-4">
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
+      <h2 class="text-xl font-black">Productos Destacados</h2>
+    </div>
+    <a href="#catalogo" class="text-sm font-bold text-[#0757A6]">Ver catálogo completo →</a>
+  </div>
+  <div id="destacados-list" class="flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+</section>
+
+<!-- ASESORÍA (con foto real) -->
+<section class="max-w-6xl mx-auto px-4 py-6">
+  <div class="rounded-2xl overflow-hidden shadow-xl bg-white grid md:grid-cols-2">
+    <img src="static/img/fotos/asesoria.jpg" alt="Asesoría farmacéutica" class="w-full h-56 md:h-full object-cover">
+    </div></section>
+
+<!-- INFO MERCADO -->
+<section class="max-w-6xl mx-auto px-4 py-4">
+  <div class="flex items-center gap-2 mb-1">
+    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
+    <h2 class="text-xl font-black">Información de Mercado</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+    <div class="card p-4 flex items-center gap-3"><i data-lucide="trending-up" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">+8.5%</p><p class="text-xs text-slate-500">Crecimiento del mercado farmacéutico en México</p></div></div>
+    <div class="card p-4 flex items-center gap-3"><i data-lucide="pie-chart" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">32%</p><p class="text-xs text-slate-500">Participación de genéricos</p></div></div>
+    <div class="card p-4 flex items-center gap-3"><i data-lucide="bar-chart-2" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">$120 mil MDP</p><p class="text-xs text-slate-500">Valor del mercado nacional</p></div></div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
+  <div class="flex items-center gap-2 mb-1">
+    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
+    <h2 class="text-xl font-black">Catálogo Nacional</h2>
+  </div>
+  <div class="flex gap-2 mb-4 mt-2">
+    <input id="search-cat" type="text" placeholder="Buscar medicamentos..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm" />
+    <button id="btn-buscar" class="btn-blue px-4 py-2 text-sm">Buscar</button>
+  </div>
+  <div id="catalogo-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+</section>
+
+<!-- COMPRA SEGURA (con foto real) -->
+<section class="max-w-6xl mx-auto px-4 py-8">
+  <div class="rounded-2xl overflow-hidden shadow-xl bg-[#092D62] text-white">
+    <img src="static/img/fotos/compra-segura.jpg" alt="Compra segura" class="w-full h-56 md:h-72 object-cover">
+    </div></section>
+
+<!-- FOOTER -->
+
+
+
+
+
+<footer class="relative mt-8 overflow-hidden bg-[#092D62] text-white">
+  <!-- Onda blanca diagonal/ondulatoria que cruza el logo -->
+  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 200">
+    <path d="M0,0 L1440,0 L1440,40 C1180,80 960,30 720,70 C500,110 300,60 0,90 Z" fill="#ffffff"/>
+  </svg>
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row justify-between gap-6">
+    <div>
+      <img src="static/img/logos/logo-madrid.png" class="h-12 w-auto mb-2" alt="Farmacias Madrid">
+      <p class="text-xs text-white/70 max-w-xs">Especialistas en medicamentos biotecnológicos y de alta especialidad médica. Compromiso total con la salud de nuestros pacientes.</p>
+    </div>
+    <div class="text-xs text-white/70">
+      <p>Guadalajara, Jalisco · +52 33 3330 2144</p>
+      <p>hola@vitaminaonline.com.mx</p>
+    </div>
+  </div>
+</footer>
+
+<!-- NAV INFERIOR -->
+<nav class="fixed bottom-0 inset-x-0 bg-[#092D62] text-white flex justify-around items-center py-2 z-50 shadow-2xl">
+  <a href="#" class="flex flex-col items-center text-[10px] font-bold text-[#F5B914]"><i data-lucide="home" class="w-5 h-5"></i>Inicio</a>
+  <a href="#catalogo" class="flex flex-col items-center text-[10px]"><i data-lucide="layout-grid" class="w-5 h-5"></i>Catálogo</a>
+  <a href="#servicios" class="flex flex-col items-center text-[10px]"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Mercado</a>
+  <a href="#asesoria" class="flex flex-col items-center text-[10px]"><i data-lucide="headset" class="w-5 h-5"></i>Asesoría</a>
+  <a href="#" class="flex flex-col items-center text-[10px]"><i data-lucide="user" class="w-5 h-5"></i>Mi Cuenta</a>
+</nav>
+
+<script>
+  lucide.createIcons();
+
+  
+  
+  let banners = [], idx = 0;
+  async function initCarousel() {
+    const res = await fetch('banners.json');
+    banners = await res.json();
+    const cont = document.getElementById('carousel');
+
+    cont.innerHTML = banners.map((b, i) => `
+      <a href="${b.link || '#'}" class="carousel-slide absolute inset-0 transition-opacity duration-700 ${i===0?'opacity-100':'opacity-0'}">
+        <img src="${b.imagen}" class="${b.imagen.includes('banner-3') || b.imagen.includes('banner-4') ? 'w-full h-full object-contain bg-[#092D62]' : 'w-full h-full object-cover'}" onerror="this.src='static/img/logos/logo-madrid.png'">
+      </a>`).join('') + `
+      <button id="prevBanner" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="nextBanner" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    `;
+
+    document.getElementById('prevBanner').onclick = () => show((idx - 1 + banners.length) % banners.length);
+    document.getElementById('nextBanner').onclick = () => show((idx + 1) % banners.length);
+
+    lucide.createIcons();
+    setInterval(() => show((idx + 1) % banners.length), 20000);
+  }
+
+  function show(i) {
+    idx = i;
+    document.querySelectorAll('.carousel-slide').forEach((el, k) => {
+      el.classList.toggle('opacity-100', k === i);
+      el.classList.toggle('opacity-0', k !== i);
+    });
+  }
+
+  initCarousel();
+
+
+
+  async function cargarProductos(){
+    try{
+      const res = await fetch('/api/productos?limit=20');
+      const data = await res.json();
+      const items = data.productos || data.products || data || [];
+      const html = items.map(p=>`
+        <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')">
+          <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2">
+            <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'">
+          </div>
+          <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span>
+          <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p>
+          <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p>
+          <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p>
+          <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button>
+        </div>`).join('');
+      document.getElementById('catalogo-list').innerHTML = html;
+      document.getElementById('destacados-list').innerHTML = html;
+      lucide.createIcons();
+    }catch(e){ console.error(e); }
+  }
+  cargarProductos();
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnHeader = document.getElementById('btn-header-search');
+    const panel = document.getElementById('search-panel');
+    const panelInput = document.getElementById('search-panel-input');
+    const panelBtn = document.getElementById('search-panel-btn');
+    const panelClose = document.getElementById('search-panel-close');
+    const inputCat = document.getElementById('search-cat');
+    const btnBuscar = document.getElementById('btn-buscar');
+
+    // 1) Botón Buscar del header -> abre/cierra panel y enfoca
+    btnHeader?.addEventListener('click', () => {
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) panelInput?.focus();
+    });
+
+    // 2) Función de filtrado real desde /api/productos
+    
+async function filtrar(q) {
+  try {
+    const res = await fetch('/api/productos?limit=100000');
+    const data = await res.json();
+    let todos = data.productos || data.products || data || [];
+    // Quitar duplicados por nombre normalizado
+    const vistos = new Set();
+    todos = todos.filter(p => {
+      const k = (p.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+      if (vistos.has(k)) return false;
+      vistos.add(k);
+      return true;
+    });
+
+    const normalizar = (t) => (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n; if (!n) return m;
+      const dp = Array.from({length: m+1}, () => Array(n+1).fill(0));
+      for (let i=0;i<=m;i++) dp[i][0]=i;
+      for (let j=0;j<=n;j++) dp[0][j]=j;
+      for (let i=1;i<=m;i++) for (let j=1;j<=n;j++) {
+        dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1] + (a[i-1]===b[j-1]?0:1));
+      }
+      return dp[m][n];
+    }
+
+    const qn = normalizar(q);
+    let resultados = [];
+
+    if (qn) {
+      resultados = todos.map(prod => {
+        const nombre = normalizar(prod.nombre);
+        const principio = normalizar(prod.principio_activo);
+        const texto = nombre + ' ' + principio;
+        const dist = Math.min(
+          levenshtein(qn, nombre.slice(0, qn.length + 4)),
+          levenshtein(qn, principio.slice(0, qn.length + 4)),
+          texto.includes(qn) ? 0 : 999
+        );
+        return { prod, dist };
+      })
+      .filter(x => x.dist <= Math.max(3, Math.floor(qn.length / 2)))
+      .sort((a,b) => a.dist - b.dist)
+      .map(x => x.prod);
+    } else {
+      resultados = todos;
+    }
+
+    const html = resultados.slice(0, 60).map(p => `
+      <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')">
+        <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2">
+          <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'">
+        </div>
+        <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span>
+        <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p>
+        <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p>
+        <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p>
+        <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button>
+      </div>`).join('');
+
+    document.getElementById('catalogo-list').innerHTML = html;
+    document.getElementById('destacados-list').innerHTML = html;
+    // Scroll al catálogo para ver resultados
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    if (resultados && resultados.length >= 1) verFicha(encodeURIComponent(resultados[0].nombre||''));
+    if (resultados && resultados.length === 1) verFicha(encodeURIComponent(resultados[0].nombre||''));
+    lucide.createIcons();
+  } catch (e) {
+    console.error('Error filtrando', e);
+  }
+}
+
+
+    // 3) Buscar desde panel
+    panelBtn?.addEventListener('click', () => filtrar((panelInput?.value || '').trim()));
+    panelInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') filtrar((panelInput?.value || '').trim());
+    });
+    panelClose?.addEventListener('click', () => panel?.classList.add('hidden'));
+
+    // 4) Buscar desde catálogo
+    btnBuscar?.addEventListener('click', () => filtrar((inputCat?.value || '').trim()));
+    inputCat?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') filtrar((inputCat?.value || '').trim());
+    });
+  });
+</script>
+
+
+
+<script>
+  window.verFicha = function(nombreEnc) {
+    const nombre = decodeURIComponent(nombreEnc);
+    // Buscar producto en el DOM o por API para llenar el modal
+    fetch(`/api/productos?q=${encodeURIComponent(nombre)}&limit=1`)
+      .then(r => r.json())
+      .then(data => {
+        const items = data.productos || data.products || data || [];
+        const p = items[0];
+        if (!p) return;
+        let modal = document.getElementById('ficha-modal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'ficha-modal';
+          modal.className = 'fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4';
+          modal.innerHTML = `
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative">
+              <button onclick="document.getElementById('ficha-modal').remove()" class="absolute top-3 right-3 text-slate-500">✕</button>
+              <h2 class="text-lg font-black mb-2" id="ficha-nombre"></h2>
+              <p class="text-xs text-slate-500 mb-2" id="ficha-principio"></p>
+              <img id="ficha-img" class="w-40 h-40 object-contain mb-3 mx-auto">
+              <p class="text-lg font-black text-[#092D62] mb-2" id="ficha-precio"></p>
+              <p class="text-sm text-slate-600 mb-4" id="ficha-presentacion"></p>
+              <button class="btn-blue px-4 py-2 w-full">Agregar a cotización</button>
+            </div>`;
+          document.body.appendChild(modal);
+        const waFloat = document.getElementById('wa-float');
+        if (waFloat) {
+          const msg = `Hola, tengo una duda sobre el producto: ${p.nombre || ''}`;
+          waFloat.href = `https://wa.me/527751450221?text=${encodeURIComponent(msg)}`;
+        }
+        }
+        document.getElementById('ficha-nombre').textContent = p.nombre || '';
+        document.getElementById('ficha-principio').textContent = p.principio_activo || '';
+        document.getElementById('ficha-img').src = p.imagen_principal || 'static/img/logos/logo-madrid.png';
+        document.getElementById('ficha-precio').textContent = '$' + Number(p.precio_venta_mxn||0).toLocaleString('es-MX') + ' MXN';
+        document.getElementById('ficha-presentacion').textContent = p.presentacion || '';
+      });
+  };
+</script>
+
+
+<div class="fixed bottom-24 right-4 flex flex-col gap-3 z-[9999]">
+  
+  
+</div>
+
+
+<script>
+  window.verCarrito = function() {
+    const carrito = JSON.parse(localStorage.getItem('carrito_madrid') || '[]');
+    alert('Productos en carrito: ' + (carrito.length ? carrito.join(', ') : 'vacío'));
+  };
+</script>
+
+
+<div class="fixed bottom-20 right-3 flex flex-col gap-2 z-[9999]">
+  
+  
+</div>
+
+
+<div id="flotantes" class="fixed bottom-20 right-3 flex flex-col gap-2 z-[9999]">
+  <a id="wa-float" href="https://wa.me/527751450221?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20medicamento." target="_blank" title="Habla con un agente"
+     class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg ring-2 ring-white hover:scale-105 transition">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+  <button onclick="verCarrito()"
+          class="w-12 h-12 rounded-full bg-[#092D62] text-white flex items-center justify-center shadow-lg ring-2 ring-white relative hover:scale-105 transition">
+    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+    <span id="carrito-count" class="absolute -top-1 -right-1 bg-[#F5B914] text-[#092D62] text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
+  </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  {"imagen": "static/banners/banner-1.jpg", "titulo": "Productos de especialidad al mejor precio de México", "subtitulo": "Envío en menos de 24 hrs.", "cta": "Solicita tu envío ahora", "link": "#catalogo"},
+  {"imagen": "static/banners/banner-2.jpg", "titulo": "Guía de Autenticación Tagrisso", "subtitulo": "Asegura que tu medicamento es original y seguro.", "cta": "Verifica tu medicamento", "link": "#catalogo"},
+  {"imagen": "static/banners/banner-3.jpg", "titulo": "Guía de Autenticación Keytruda", "subtitulo": "Verifica lote, caducidad y empaque original.", "cta": "Verifica tu medicamento", "link": "#catalogo"},
+  {"imagen": "static/banners/banner-4.jpg", "titulo": "Hasta el 10% en Saturnos", "subtitulo": "Nuestra moneda electrónica.", "cta": "Canjea tus Saturnos ahora", "link": "#monedero"},
+  {"imagen": "static/banners/banner-5.jpg", "titulo": "Envío en menos de 24 hrs", "subtitulo": "Alta especialidad al mejor precio de México.", "cta": "Solicita tu envío ahora", "link": "#catalogo"},
+  {"imagen": "static/banners/banner-6.jpg", "titulo": "Medicamentos 100% Verificados", "subtitulo": "Registros de Salubridad actuales - COFEPRIS vigente.", "cta": "Ver certificado ahora", "link": "#servicios"},
+  {"imagen": "static/banners/banner-7.jpg", "titulo": "Sube tu receta y nosotros la surtimos", "subtitulo": "Te cotizamos en minutos.", "cta": "Envía tu receta ahora", "link": "#receta"},
+  {"imagen": "static/banners/banner-8.jpg", "titulo": "Tu tratamiento mes con mes", "subtitulo": "Programa tu surtido y olvídate de buscarlo.", "cta": "Programa tu surtido ahora", "link": "#tratamientos"}
+]

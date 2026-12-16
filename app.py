@@ -107,7 +107,7 @@ def buscar_imagen(nombre_producto, ruta_guardada):
 
 @app.route('/')
 def index():
-    return send_from_directory('.', 'index.html')
+    return send_from_directory('.', 'index_v2.html')
 
 @app.route('/<path:filename>')
 def static_files(filename):
@@ -133,7 +133,7 @@ def fotos_medicamentos(filename):
 @app.route('/api/productos', methods=['GET'])
 def get_productos():
     categoria = request.args.get('categoria', '')
-    search = request.args.get('search', '')
+    search = request.args.get('search', '') or request.args.get('q', '')
     pais = request.args.get('pais', '')
     destacados = request.args.get('destacados', '')
     limit = int(request.args.get('limit', 12))
@@ -158,7 +158,7 @@ def get_productos():
         params.append(f'%{categoria}%')
 
     if search:
-        query += ' AND (nombre LIKE ? OR principio_activo LIKE ? OR CAST(id_producto AS TEXT) LIKE ?)'
+        query += ' AND (LOWER(nombre) LIKE LOWER(?) OR LOWER(principio_activo) LIKE LOWER(?) OR CAST(id_producto AS TEXT) LIKE ?)'
         like = f'%{search}%'
         params.extend([like, like, like])
 
