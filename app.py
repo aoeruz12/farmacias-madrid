@@ -23,6 +23,7 @@ def normalizar_texto(s):
 
 # Carpetas donde buscar fotos
 CARPETAS_FOTOS = [
+    'catalogo',
     'imagenes_medicamentos',
     'MEDICAMENTOS',
     'FOTOS_MEDICAMENTOS_FINAL',
@@ -223,6 +224,11 @@ def get_productos():
             'precio_venta_mxn': p['precio_venta_mxn'],
             'requiere_receta': bool(p['requiere_receta']),
             'imagen_principal': buscar_imagen(p['nombre'], p['imagen_principal']),
+            'imagen_catalogo': buscar_imagen(p['nombre'], p['imagen_catalogo']) if 'imagen_catalogo' in p.keys() else '',
+            'precio_lista': p['precio_lista'] if 'precio_lista' in p.keys() else p['precio_venta_mxn'],
+            'precio_particular': p['precio_particular'] if 'precio_particular' in p.keys() else p['precio_venta_mxn'],
+            'precio_mayoreo': p['precio_mayoreo'] if 'precio_mayoreo' in p.keys() else 0,
+            'descuento_inauguracion': p['descuento_inauguracion'] if 'descuento_inauguracion' in p.keys() else '',
             'disponibilidad': p['disponibilidad'],
             'tiempo_entrega': p['tiempo_entrega'],
             'pais_origen': 'México' if p['categoria'] == 'Nacional' else 'Importación',

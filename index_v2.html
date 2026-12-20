@@ -21,6 +21,120 @@
     .no-scrollbar::-webkit-scrollbar{ display:none; }
     .no-scrollbar{ scrollbar-width:none; }
   </style>
+
+
+
+
+<style id="premium-saturn-v2">
+  .saturn-card {
+    position: relative;
+    border-radius: 1.5rem !important;
+    padding: 1.5rem 1.25rem 1.65rem !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 20px 40px -14px rgba(2, 12, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+  .saturn-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .saturn-card::after {
+    content: "";
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    top: -90px; right: -60px;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .saturn-card-blue {
+    background: linear-gradient(145deg, #09264c 0%, #134785 55%, #071c38 100%) !important;
+    border: 1px solid rgba(255, 210, 70, 0.32) !important;
+    border-bottom: 4px solid #f5b800 !important;
+  }
+  .saturn-card-gold {
+    background: linear-gradient(145deg, #ffd44d 0%, #f5b400 55%, #d48c00 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    border-bottom: 4px solid #0b2e59 !important;
+    box-shadow: 0 20px 40px -14px rgba(212, 140, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.65) !important;
+  }
+  .saturn-card-dark {
+    background: linear-gradient(145deg, #232830 0%, #12151a 55%, #07090c 100%) !important;
+    border: 1px solid rgba(255, 210, 70, 0.28) !important;
+    border-bottom: 4px solid #d4af37 !important;
+  }
+
+  /* Medalla / contenedor de icono SVG sin emoji */
+  .saturn-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    margin-bottom: 0.9rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.35);
+    backdrop-filter: blur(6px);
+  }
+  .saturn-icon-badge svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.75;
+  }
+  .saturn-icon-badge.gold {
+    background: linear-gradient(145deg, rgba(11,46,89,0.16), rgba(11,46,89,0.06));
+    border-color: rgba(11,46,89,0.25);
+    color: #0b2e59;
+  }
+  .saturn-icon-badge.blue {
+    color: #ffd54a;
+  }
+  .saturn-icon-badge.dark {
+    color: #f5c542;
+    background: linear-gradient(145deg, rgba(245,197,66,0.18), rgba(245,197,66,0.04));
+    border-color: rgba(245,197,66,0.35);
+  }
+
+  .saturn-title {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+  }
+  .saturn-multiplier {
+    display: inline-block;
+    font-size: 1.9rem !important;
+    font-weight: 900 !important;
+    line-height: 1;
+    padding: 0.28rem 1rem;
+    border-radius: 9999px;
+    margin: 0.45rem 0;
+    letter-spacing: -0.02em;
+  }
+  .multiplier-gold {
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+  }
+  .multiplier-dark {
+    color: #0b2e59;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(11, 46, 89, 0.15);
+  }
+  .multiplier-black {
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+  }
+</style>
+
 </head>
 <body class="pb-24">
 
@@ -41,29 +155,30 @@
 
 
 
-<header class="sticky top-0 z-50 bg-white shadow-md">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <!-- Botón menú: solo rayitas azul marino sobre blanco -->
-      <button class="p-2 text-[#092D62] hover:opacity-70 transition">
-        <i data-lucide="menu" class="w-6 h-6"></i>
-      </button>
-      <!-- Logo -->
-      <img src="static/img/logos/logo-madrid.png" alt="Farmacias Madrid" class="h-11 w-auto">
-    </div>
-    <div class="flex items-center gap-2">
-      <!-- Buscador como botón normal -->
-      <button id="btn-header-search" class="px-3 py-2 rounded-lg bg-[#092D62] text-white text-xs font-bold flex items-center gap-1 shadow hover:opacity-90 transition">
-        <i data-lucide="search" class="w-4 h-4"></i> Buscar
-      </button>
-      <!-- Campana igual que el botón de menú -->
-      <button class="p-2 text-[#092D62] relative hover:opacity-70 transition">
-        <i data-lucide="bell" class="w-6 h-6"></i>
-        <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full"></span>
-      </button>
+
+<header class="sticky top-0 z-50 shadow-lg">
+  <div class="relative text-white px-3 pt-2 pb-4"
+       style="background: radial-gradient(circle at 85% 30%, rgba(8,121,201,.45), transparent 55%), linear-gradient(180deg,#092D62 0%,#0757A6 65%,#0879C9 100%); clip-path: ellipse(130% 100% at 50% 0%);">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-1">
+      <div class="flex items-center gap-2">
+        <button class="p-1.5 rounded-full bg-white/10 text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <img src="static/img/logos/logo-login.png" alt="Farmacias Madrid" style="height:4.5rem;width:auto;max-width:100%;object-fit:contain;">
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-header-search" class="px-3 py-2 rounded-full bg-[#F5B914] text-[#092D62] text-xs font-black flex items-center gap-1 shadow">
+          <i data-lucide="search" class="w-4 h-4"></i> Buscar
+        </button>
+        <button class="p-2 rounded-full bg-white/10 relative">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full"></span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
+
 
 <div id="search-panel" class="hidden bg-[#092D62] text-white px-4 py-3 shadow-lg">
   <div class="max-w-6xl mx-auto flex items-center gap-2">
@@ -117,18 +232,63 @@
     <img src="static/img/fotos/asesoria.jpg" alt="Asesoría farmacéutica" class="w-full h-56 md:h-full object-cover">
     </div></section>
 
-<!-- INFO MERCADO -->
-<section class="max-w-6xl mx-auto px-4 py-4">
+
+
+<!-- MONEDEROS SATURNO (3 niveles) -->
+<section id="monederos" class="max-w-6xl mx-auto px-4 py-6">
   <div class="flex items-center gap-2 mb-1">
     <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-    <h2 class="text-xl font-black">Información de Mercado</h2>
+    <h2 class="text-xl font-black">Monederos Saturno</h2>
   </div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
-    <div class="card p-4 flex items-center gap-3"><i data-lucide="trending-up" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">+8.5%</p><p class="text-xs text-slate-500">Crecimiento del mercado farmacéutico en México</p></div></div>
-    <div class="card p-4 flex items-center gap-3"><i data-lucide="pie-chart" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">32%</p><p class="text-xs text-slate-500">Participación de genéricos</p></div></div>
-    <div class="card p-4 flex items-center gap-3"><i data-lucide="bar-chart-2" class="text-[#0757A6] w-8 h-8"></i><div><p class="font-black text-lg">$120 mil MDP</p><p class="text-xs text-slate-500">Valor del mercado nacional</p></div></div>
+  <p class="text-sm text-slate-500 mb-4">Elige tu nivel y gana recompensas en cada compra</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Saturno Anillo (base azul+blanco) -->
+    <div class="rounded-2xl p-5 text-center shadow-lg bg-gradient-to-b from-[#092D62] to-[#0757A6] text-white border-b-4 border-[#F5B914]">
+      <div class="saturn-icon-badge blue">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5.5"/>
+    <ellipse cx="12" cy="12" rx="10.5" ry="3.8" transform="rotate(-22 12 12)"/>
+  </svg>
+</div>
+      <h3 class="text-lg font-black">Saturno Anillo</h3>
+      <p class="text-xs text-white/70 mb-2">El inicio de tu órbita</p>
+      <p class="text-2xl font-black text-[#F5B914]">1x</p>
+      <p class="text-[11px] text-white/70 mt-2">Gana 1 Saturno por compra.</p>
+    </div>
+    <!-- Saturno Tormenta (dorado) -->
+    <div class="rounded-2xl p-5 text-center shadow-lg bg-gradient-to-b from-[#F5B914] to-[#d99f00] text-[#092D62] border-b-4 border-[#092D62]">
+      <div class="saturn-icon-badge gold">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4-2.6 5.1L12 19l-4.4-3.9C6.2 14 5 12.4 5 10a7 7 0 0 1 7-7z"/>
+    <path d="M9.5 10.5a2.5 2.5 0 0 1 5 0"/>
+    <path d="M12 19v2"/>
+  </svg>
+</div>
+      <h3 class="text-lg font-black">Saturno Tormenta</h3>
+      <p class="text-xs text-[#092D62]/70 mb-2">Más peso en cada compra</p>
+      <p class="text-2xl font-black">1.5x</p>
+      <p class="text-[11px] text-[#092D62]/70 mt-2">Tus Saturnos valen 50% más.</p>
+    </div>
+    <!-- Saturno Titán (negro mate) -->
+    <div class="rounded-2xl p-5 text-center shadow-lg bg-[#1c1c1c] text-white border-b-4 border-[#F5B914]">
+      <div class="saturn-icon-badge dark">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8l4.2 3.2L12 5l4.8 6.2L21 8l-1.6 10.2H4.6L3 8z"/>
+    <path d="M4.6 18.2h14.8"/>
+  </svg>
+</div>
+      <h3 class="text-lg font-black">Saturno Titán</h3>
+      <p class="text-xs text-white/60 mb-2">El máximo poder de recompensa</p>
+      <p class="text-2xl font-black text-[#F5B914]">2x</p>
+      <p class="text-[11px] text-white/60 mt-2">Duplica tus Saturnos en cada compra.</p>
+    </div>
   </div>
 </section>
+
+
+
+
 
 <!-- CATÁLOGO -->
 <section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
@@ -148,6 +308,57 @@
   <div class="rounded-2xl overflow-hidden shadow-xl bg-[#092D62] text-white">
     <img src="static/img/fotos/compra-segura.jpg" alt="Compra segura" class="w-full h-56 md:h-72 object-cover">
     </div></section>
+
+
+<!-- MI CUENTA -->
+<section id="mi-cuenta" class="max-w-6xl mx-auto px-4 py-6">
+  <div class="flex items-center gap-2 mb-1">
+    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
+    <h2 class="text-xl font-black">Mi Cuenta</h2>
+  </div>
+  <p class="text-sm text-slate-500 mb-4">Tus puntos Saturno, historial y donaciones</p>
+
+  <!-- Tarjeta de puntos -->
+  <div class="rounded-2xl p-5 bg-white border-2 border-[#F5B914] shadow-xl mb-4">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="text-lg font-black text-[#092D62]">Saturnos acumulados</h3>
+      <span class="text-2xl font-black text-[#079B78]" id="puntos-total">0</span>
+    </div>
+    <p class="text-xs text-slate-500 mb-3">Gana Saturnos con cada compra. Sube de nivel (Anillo → Tormenta → Titán) para multiplicar tus puntos.</p>
+    <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+      <div class="bg-slate-50 rounded-xl p-2">
+        <p class="font-black text-[#092D62]">1x</p>
+        <p class="text-slate-500">Saturno Anillo</p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2">
+        <p class="font-black text-[#F5B914]">1.5x</p>
+        <p class="text-slate-500">Saturno Tormenta</p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2">
+        <p class="font-black text-[#1c1c1c]">2x</p>
+        <p class="text-slate-500">Saturno Titán</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial de puntos -->
+  <div class="rounded-2xl p-5 bg-white border border-slate-200 shadow-xl mb-4">
+    <h3 class="text-lg font-black text-[#092D62] mb-2">Historial de puntos</h3>
+    <div id="historial-puntos" class="text-xs text-slate-600 space-y-2">
+      <p class="text-slate-400">Aún no tienes movimientos de Saturnos.</p>
+    </div>
+  </div>
+
+  <!-- Donaciones -->
+  <div class="rounded-2xl p-5 bg-white border-2 border-[#F5B914] shadow-xl">
+    <h3 class="text-lg font-black text-[#092D62] mb-1">Donaciones</h3>
+    <p class="text-xs text-slate-500 mb-3">Apoya a pacientes que lo necesitan y recibe una tarjeta especial de agradecimiento.</p>
+    <a href="https://wa.me/527751450221?text=Quiero%20hacer%20una%20donaci%C3%B3n%20de%20medicamento%20de%20especialidad" target="_blank"
+       class="btn-gold px-5 py-3 text-sm inline-flex items-center gap-2">
+      Donar ahora <i data-lucide="heart" class="w-4 h-4"></i>
+    </a>
+  </div>
+</section>
 
 <!-- FOOTER -->
 
@@ -178,7 +389,7 @@
   <a href="#catalogo" class="flex flex-col items-center text-[10px]"><i data-lucide="layout-grid" class="w-5 h-5"></i>Catálogo</a>
   <a href="#servicios" class="flex flex-col items-center text-[10px]"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Mercado</a>
   <a href="#asesoria" class="flex flex-col items-center text-[10px]"><i data-lucide="headset" class="w-5 h-5"></i>Asesoría</a>
-  <a href="#" class="flex flex-col items-center text-[10px]"><i data-lucide="user" class="w-5 h-5"></i>Mi Cuenta</a>
+  <a href="#cuenta-donaciones" onclick="mostrarDonaciones()" class="flex flex-col items-center text-[10px]"><i data-lucide="user" class="w-5 h-5"></i>Mi Cuenta</a>
 </nav>
 
 <script>
@@ -196,8 +407,8 @@
       <a href="${b.link || '#'}" class="carousel-slide absolute inset-0 transition-opacity duration-700 ${i===0?'opacity-100':'opacity-0'}">
         <img src="${b.imagen}" class="${b.imagen.includes('banner-3') || b.imagen.includes('banner-4') ? 'w-full h-full object-contain bg-[#092D62]' : 'w-full h-full object-cover'}" onerror="this.src='static/img/logos/logo-madrid.png'">
       </a>`).join('') + `
-      <button id="prevBanner" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-      <button id="nextBanner" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      <button id="prevBanner" class="absolute left-2 top-1/2 -translate-y-1/2 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="nextBanner" class="absolute right-2 top-1/2 -translate-y-1/2 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
     `;
 
     document.getElementById('prevBanner').onclick = () => show((idx - 1 + banners.length) % banners.length);
@@ -369,7 +580,7 @@ async function filtrar(q) {
         if (!modal) {
           modal = document.createElement('div');
           modal.id = 'ficha-modal';
-          modal.className = 'fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4';
+          modal.className = 'fixed inset-0 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/60 flex items-center justify-center z-50 p-4';
           modal.innerHTML = `
             <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative">
               <button onclick="document.getElementById('ficha-modal').remove()" class="absolute top-3 right-3 text-slate-500">✕</button>
@@ -428,6 +639,9 @@ async function filtrar(q) {
     <span id="carrito-count" class="absolute -top-1 -right-1 bg-[#F5B914] text-[#092D62] text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
   </button>
 </div>
+
+
+
 
 </body>
 </html>
