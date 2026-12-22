@@ -8,12 +8,7 @@ backup_*
 imagenes/
 imagenes_medicamentos/
 catalogo/
-static/
 venv/
-*.jpg
-*.jpeg
-*.png
-*.webp
 *.db
 *.db.bak
 *.bak
