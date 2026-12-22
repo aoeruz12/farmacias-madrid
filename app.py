@@ -773,5 +773,51 @@ def carrito_historial():
     conn.close()
     return jsonify({"pedidos": rows})
 
+
+# ============ PROMOS 3x2 (agregado) ============
+def _ensure_promociones_table():
+    import sqlite3
+    conn = sqlite3.connect("productos.db")
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS promociones (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT,
+            tipo TEXT,
+            aplica_a TEXT,
+            activa INTEGER DEFAULT 1,
+            inicio TEXT,
+            fin TEXT,
+            regla_json TEXT
+        )
+    """)
+    conn.commit(); conn.close()
+
+@app.route('/api/promos', methods=['GET'])
+def promos_list():
+    _ensure_promociones_table()
+    import sqlite3
+    conn = sqlite3.connect("productos.db")
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute("SELECT * FROM promociones WHERE activa=1").fetchall()
+    conn.close()
+    return jsonify({"ok": True, "promos": [dict(r) for r in rows]})
+
+@app.route('/api/promos/3x2', methods=['POST'])
+def promo_3x2_set():
+    data = request.get_json(force=True, silent=True) or {}
+    categoria = data.get("categoria") or "TODAS"
+    activa = int(data.get("activa", 1))
+    fin = data.get("fin") or ""
+    import sqlite3, datetime
+    _ensure_promociones_table()
+    conn = sqlite3.connect("productos.db")
+    cur = conn.cursor()
+    cur.execute("DELETE FROM promociones WHERE tipo='3x2' AND aplica_a=?", (categoria,))
+    cur.execute("INSERT INTO promociones (nombre, tipo, aplica_a, activa, inicio, fin, regla_json) VALUES (?,?,?,?,?,?,?)",
+                (f"3x2 en {categoria}", "3x2", categoria, activa, datetime.datetime.now().isoformat(), fin, '{"paga":2,"lleva":3}'))
+    conn.commit(); conn.close()
+    return jsonify({"ok": True, "categoria": categoria, "activa": activa})
+# ============ FIN PROMOS ============
+
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
