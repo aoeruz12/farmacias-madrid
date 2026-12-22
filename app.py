@@ -280,6 +280,85 @@ def precios_por_codigo_set():
     return jsonify({"ok": True, "codigo_barras": codigo})
 # ============ FIN PRECIOS ============
 
+
+# ============ OFERTAS Y SATURNOS ============
+def _ensure_promociones_table():
+    import sqlite3
+    conn = sqlite3.connect("productos.db")
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS promociones (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT,
+            tipo TEXT,
+            aplica_a TEXT,
+            activa INTEGER DEFAULT 1,
+            inicio TEXT,
+            fin TEXT,
+            regla_json TEXT
+        )
+    """)
+    conn.commit(); conn.close()
+
+def _saturnos_por_precio(total, multiplicador=1.0):
+    return int(round((float(total or 0) // 100) * float(multiplicador or 1)))
+
+@app.route('/api/ofertas', methods=['GET'])
+def api_ofertas():
+    _ensure_promociones_table()
+    import sqlite3
+    conn = sqlite3.connect("productos.db")
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    rows = cur.execute("""
+        SELECT * FROM productos
+        WHERE (precio_oferta IS NOT NULL AND precio_oferta > 0)
+           OR (promo_3x2 IS NOT NULL AND promo_3x2 = 1)
+           OR (precio_lista IS NOT NULL AND precio_lista > precio_venta_mxn)
+        ORDER BY prioridad DESC, precio_venta_mxn DESC
+        LIMIT 200
+    """).fetchall()
+    promos = cur.execute("SELECT * FROM promociones WHERE activa=1").fetchall()
+    conn.close()
+    ofertas = []
+    for r in rows:
+        d = dict(r)
+        precio = float(d.get("precio_oferta") or d.get("precio_venta_mxn") or 0)
+        lista = float(d.get("precio_lista") or 0)
+        d["precio_mostrar"] = precio
+        d["precio_tachado"] = lista if lista > precio else 0
+        d["saturnos_genera"] = _saturnos_por_precio(precio, 1.0)
+        ofertas.append(d)
+    return jsonify({"ok": True, "ofertas": ofertas, "promociones": [dict(x) for x in promos]})
+
+@app.route('/api/productos/<int:pid>/saturnos', methods=['GET'])
+def api_producto_saturnos(pid):
+    import sqlite3
+    uid = request.args.get('usuario_id') or 'demo'
+    conn = sqlite3.connect("productos.db")
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    row = cur.execute("SELECT precio_venta_mxn, precio_oferta FROM productos WHERE id_producto=?", (pid,)).fetchone()
+    mult = 1.0
+    try:
+        w = cur.execute("SELECT nivel FROM wallet_saturnos WHERE usuario_id=?", (uid,)).fetchone()
+        if w:
+            niv = (w[0] or 'Anillo').lower()
+            mult = 2.0 if ('titan' in niv or 'titán' in niv) else (1.5 if 'tormenta' in niv else 1.0)
+    except Exception:
+        pass
+    conn.close()
+    if not row:
+        return jsonify({"ok": False, "error": "Producto no encontrado"}), 404
+    precio = float(row["precio_oferta"] or row["precio_venta_mxn"] or 0)
+    return jsonify({"ok": True, "precio": precio, "multiplicador": mult, "saturnos_genera": _saturnos_por_precio(precio, mult)})
+
+# Asegurar tabla al importar la app
+try:
+    _ensure_promociones_table()
+except Exception:
+    pass
+# ============ FIN OFERTAS ============
+
 @app.route('/api/productos', methods=['GET'])
 def get_productos():
     categoria = request.args.get('categoria', '')
