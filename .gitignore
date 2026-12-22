@@ -16,3 +16,14 @@ venv/
 *.webp
 *.db
 *.db.bak
+*.bak
+*.log
+acta_zip/
+tessdata/
+__pycache__/
+*.pyc
+cofepris_cat.html
+cofepris_page.html
+plm_debug.html
+render_home.html
+gs1.html

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso Particulares — Farmacias Madrid</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body{font-family:'Inter',sans-serif;background:#F4F7FB;color:#092D62;height:100dvh;overflow:hidden;display:flex;flex-direction:column;margin:0;}
+.hero-azul{background:radial-gradient(circle at 85% 30%,rgba(8,121,201,.45),transparent 55%),linear-gradient(180deg,#092D62 0%,#0757A6 65%,#0879C9 100%);clip-path:ellipse(130% 100% at 50% 0%);}
+.card{border-radius:1.25rem;box-shadow:0 8px 28px rgba(9,45,98,.18);background:#fff;}
+.btn-blue{background:linear-gradient(135deg,#0757A6,#0879C9);color:#fff;font-weight:800;border-radius:9999px;}
+</style>
+</head>
+<body class="relative">
+  <div class="absolute top-4 left-4 z-20">
+    <a href="login.html" class="inline-flex items-center gap-1 bg-white/90 text-[#092D62] text-xs font-bold px-3 py-1.5 rounded-full shadow">
+      <i data-lucide="chevron-left" class="w-4 h-4"></i> Volver
+    </a>
+  </div>
+
+  <div class="hero-azul relative text-white px-4 pt-4 pb-6 shrink-0">
+    <div class="max-w-md mx-auto flex flex-col items-center">
+      <img src="static/img/logos/logo-login.png" alt="Farmacias Madrid" style="height:5.5rem;width:auto;" class="mb-2">
+      <h1 class="text-base font-black leading-tight text-center">Acceso Particulares</h1>
+      <div class="w-10 h-1 bg-[#F5B914] rounded mx-auto mt-1"></div>
+    </div>
+  </div>
+  <main class="flex-1 flex flex-col justify-evenly px-3 py-2 overflow-hidden">
+    <div class="max-w-md w-full mx-auto flex flex-col gap-3">
+      <p class="text-xs text-slate-500 text-center">Ingresa tu teléfono para recibir tu código</p>
+      <div class="card p-3 flex items-center gap-2">
+        <i data-lucide="phone" class="w-5 h-5"></i>
+        <input id="tel" type="tel" placeholder="Número de teléfono" class="flex-1 outline-none text-sm">
+      </div>
+      <button onclick="pedirCodigo()" class="btn-blue py-2.5 text-xs">Continuar</button>
+    </div>
+    <div class="text-center">
+      <p class="text-[10px] font-black">Farmacias Madrid © 2024</p>
+      <p class="text-[9px] text-slate-500">Alta especialidad · Atención confiable · Logística express</p>
+      <div class="w-5 h-0.5 bg-[#F5B914] rounded mx-auto mt-1"></div>
+    </div>
+  </main>
+  <div id="modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 text-center">
+      <h2 class="text-base font-black mb-1">Código enviado</h2>
+      <p class="text-[10px] text-slate-500 mb-3">Ingresa el código de 4 dígitos</p>
+      <div class="flex justify-center gap-2 mb-3">
+        <input class="w-10 h-10 border rounded-xl text-center text-lg font-black" maxlength="1">
+        <input class="w-10 h-10 border rounded-xl text-center text-lg font-black" maxlength="1">
+        <input class="w-10 h-10 border rounded-xl text-center text-lg font-black" maxlength="1">
+        <input class="w-10 h-10 border rounded-xl text-center text-lg font-black" maxlength="1">
+      </div>
+      <button onclick="entrar()" class="btn-blue w-full py-2.5 text-xs">Entrar</button>
+    </div>
+  </div>
+  
+<script>
+lucide.createIcons();
+let codigoDemo = null;
+
+async function pedirCodigo(){
+  const t = document.getElementById('tel').value.trim();
+  if (t.length < 10) { alert('Ingresa un teléfono válido'); return; }
+  try {
+    const r = await fetch('/api/auth/enviar-codigo', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ telefono: t })
+    });
+    const d = await r.json();
+    if (!d.ok) { alert(d.error || 'No se pudo enviar el código'); return; }
+    codigoDemo = d.codigo;
+    alert('Código enviado (modo demo): ' + codigoDemo);
+    document.getElementById('modal').classList.remove('hidden');
+    const inputs = document.querySelectorAll('#modal input');
+    inputs[0]?.focus();
+  } catch (e) {
+    alert('Error enviando código: ' + e);
+  }
+}
+
+async function entrar(){
+  const t = document.getElementById('tel').value.trim();
+  const inputs = document.querySelectorAll('#modal input');
+  const codigo = Array.from(inputs).map(i => i.value).join('');
+  if (codigo.length < 4) { alert('Ingresa el código de 4 dígitos'); return; }
+  try {
+    const r = await fetch('/api/auth/verificar-codigo', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ telefono: t, codigo })
+    });
+    const d = await r.json();
+    if (!d.ok) { alert(d.error || 'Código incorrecto'); return; }
+    localStorage.setItem('rol', 'particular');
+    localStorage.setItem('telefono', t);
+    localStorage.setItem('usuario_id', d.usuario_id || 'demo');
+    window.location.href = 'index_v2.html';
+  } catch (e) {
+    alert('Error verificando código: ' + e);
+  }
+}
+</script>
+
+
+<script id="fm-otp-auto">
+(function(){
+  function initOTP(){
+    const inputs = Array.from(document.querySelectorAll('#modal input'));
+    if (!inputs.length || inputs[0].dataset.otpInit) return;
+    inputs.forEach((inp, i) => {
+      inp.dataset.otpInit = '1';
+      inp.setAttribute('inputmode', 'numeric');
+      inp.setAttribute('pattern', '[0-9]*');
+      inp.setAttribute('maxlength', '1');
+
+      // Auto-avance al escribir
+      inp.addEventListener('input', (e) => {
+        inp.value = inp.value.replace(/\D/g, '').slice(-1);
+        if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+      });
+
+      // Backspace regresa
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && i > 0) inputs[i - 1].focus();
+      });
+
+      // Pegar código completo
+      inp.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+        if (!txt) return;
+        for (let k = 0; k < 4; k++) inputs[k].value = txt[k] || '';
+        inputs[Math.min(txt.length, 3)].focus();
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initOTP);
+  // Cada vez que se abre el modal (pedirCodigo cambia clase hidden)
+  const obs = new MutationObserver(initOTP);
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('modal');
+    if (modal) obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>
+
+</body>
+</html>

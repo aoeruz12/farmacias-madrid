@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Mayorista — Farmacias Madrid</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body{font-family:'Inter',sans-serif;background:#F4F7FB;color:#092D62;height:100dvh;overflow:hidden;display:flex;flex-direction:column;margin:0;}
+.hero-azul{background:radial-gradient(circle at 85% 30%,rgba(8,121,201,.45),transparent 55%),linear-gradient(180deg,#092D62 0%,#0757A6 65%,#0879C9 100%);clip-path:ellipse(130% 100% at 50% 0%);}
+.card{border-radius:1.25rem;box-shadow:0 8px 28px rgba(9,45,98,.18);background:#fff;}
+.btn-blue{background:linear-gradient(135deg,#0757A6,#0879C9);color:#fff;font-weight:800;border-radius:9999px;}
+</style>
+</head>
+<body class="relative">
+  <div class="absolute top-4 left-4 z-20">
+    <a href="login.html" class="inline-flex items-center gap-1 bg-white/90 text-[#092D62] text-xs font-bold px-3 py-1.5 rounded-full shadow">
+      <i data-lucide="chevron-left" class="w-4 h-4"></i> Volver
+    </a>
+  </div>
+
+  <div class="hero-azul relative text-white px-4 pt-4 pb-6 shrink-0">
+    <div class="max-w-md mx-auto flex flex-col items-center">
+      <img src="static/img/logos/logo-login.png" alt="Farmacias Madrid" style="height:5.5rem;width:auto;" class="mb-2">
+      <h1 class="text-base font-black leading-tight text-center">Registro Mayorista</h1>
+      <div class="w-10 h-1 bg-[#F5B914] rounded mx-auto mt-1"></div>
+    </div>
+  </div>
+  <main class="flex-1 flex flex-col justify-evenly px-3 py-2 overflow-hidden">
+    <div class="max-w-md w-full mx-auto flex flex-col gap-2">
+      <div class="card p-3 flex flex-col gap-1.5">
+        <input id="negocio" placeholder="Nombre del negocio" class="border rounded-xl px-2 py-1.5 text-xs">
+        <input id="rfc" placeholder="RFC (opcional)" class="border rounded-xl px-2 py-1.5 text-xs">
+        <input id="responsable" placeholder="Responsable" class="border rounded-xl px-2 py-1.5 text-xs">
+        <input id="correo" placeholder="Correo" class="border rounded-xl px-2 py-1.5 text-xs">
+        <input id="tel" placeholder="Teléfono" class="border rounded-xl px-2 py-1.5 text-xs">
+        <input id="domicilio" placeholder="Domicilio comercial" class="border rounded-xl px-2 py-1.5 text-xs">
+      </div>
+      <button onclick="enviarSolicitud()" class="btn-blue py-2.5 text-xs">Enviar solicitud</button>
+      <p class="text-[10px] text-slate-500 text-center">Tu solicitud será revisada y te contactaremos por WhatsApp.</p>
+    </div>
+    <div class="text-center">
+      <p class="text-[10px] font-black">Farmacias Madrid © 2024</p>
+      <p class="text-[9px] text-slate-500">Alta especialidad · Atención confiable · Logística express</p>
+      <div class="w-5 h-0.5 bg-[#F5B914] rounded mx-auto mt-1"></div>
+    </div>
+  </main>
+  <script>
+    lucide.createIcons();
+    function enviarSolicitud(){
+      const negocio=document.getElementById('negocio').value.trim();
+      const tel=document.getElementById('tel').value.trim();
+      if(!negocio||tel.length<10){alert('Completa negocio y teléfono');return;}
+      const msg=`Hola, quiero registro mayorista. Negocio: ${negocio}, Tel: ${tel}`;
+      localStorage.setItem('rol','mayoreo');
+      window.location.href='https://wa.me/527751450221?text='+encodeURIComponent(msg);
+    }
+  </script>
+</body>
+</html>

@@ -1,647 +1,1934 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farmacias Madrid — Alta especialidad a tu alcance</title>
-  <link rel="icon" href="static/img/logos/logo-madrid-sin-fondo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    :root{ --marino:#092D62; --corp:#0757A6; --elec:#0879C9; --gold:#F5B914; --bg:#F4F7FB; --verde:#079B78; }
-    *{ font-family:'Inter',sans-serif; }
-    body{ background:var(--bg); color:var(--marino); }
-    .gradient-blue{ background:linear-gradient(135deg,var(--marino),var(--corp),var(--elec)); }
-    .card{ background:#fff; border-radius:1rem; box-shadow:0 4px 20px rgba(9,45,98,.08); }
-    .btn-gold{ background:var(--gold); color:var(--marino); font-weight:800; border-radius:9999px; }
-    .btn-blue{ background:var(--corp); color:#fff; font-weight:700; border-radius:9999px; }
-    .pill-green{ background:#E6F7F2; color:var(--verde); font-weight:700; }
-    .no-scrollbar::-webkit-scrollbar{ display:none; }
-    .no-scrollbar{ scrollbar-width:none; }
-  </style>
-
-
-
-
-<style id="premium-saturn-v2">
-  .saturn-card {
-    position: relative;
-    border-radius: 1.5rem !important;
-    padding: 1.5rem 1.25rem 1.65rem !important;
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 20px 40px -14px rgba(2, 12, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+<head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Farmacias Madrid — Alta especialidad a tu alcance</title> <link rel="icon" href="static/img/logos/logo-madrid-sin-fondo.png" /> <script src="https://cdn.tailwindcss.com"></script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"> <script src="https://unpkg.com/lucide@latest"></script> <style> :root{ --marino:#092D62; --corp:#0757A6; --elec:#0879C9; --gold:#F5B914; --bg:#F4F7FB; --verde:#079B78; } *{ font-family:'Inter',sans-serif; } body{ background:var(--bg); color:var(--marino); } .gradient-blue{ background:linear-gradient(135deg,var(--marino),var(--corp),var(--elec)); } .card{ background:#fff; border-radius:1rem; box-shadow:0 4px 20px rgba(9,45,98,.08); } .btn-gold{ background:var(--gold); color:var(--marino); font-weight:800; border-radius:9999px; } .btn-blue{ background:var(--corp); color:#fff; font-weight:700; border-radius:9999px; } .pill-green{ background:#E6F7F2; color:var(--verde); font-weight:700; } .no-scrollbar::-webkit-scrollbar{ display:none; } .no-scrollbar{ scrollbar-width:none; } </style> 
+<style id="fm-saturn-bank-cards">
+  .fm-cards-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.15rem;
+    margin-top:.75rem;
   }
-  .saturn-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 100%);
-    pointer-events: none;
-  }
-  .saturn-card::after {
-    content: "";
-    position: absolute;
-    width: 180px; height: 180px;
-    border-radius: 50%;
-    top: -90px; right: -60px;
-    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
-    pointer-events: none;
-  }
-  .saturn-card-blue {
-    background: linear-gradient(145deg, #09264c 0%, #134785 55%, #071c38 100%) !important;
-    border: 1px solid rgba(255, 210, 70, 0.32) !important;
-    border-bottom: 4px solid #f5b800 !important;
-  }
-  .saturn-card-gold {
-    background: linear-gradient(145deg, #ffd44d 0%, #f5b400 55%, #d48c00 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.55) !important;
-    border-bottom: 4px solid #0b2e59 !important;
-    box-shadow: 0 20px 40px -14px rgba(212, 140, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.65) !important;
-  }
-  .saturn-card-dark {
-    background: linear-gradient(145deg, #232830 0%, #12151a 55%, #07090c 100%) !important;
-    border: 1px solid rgba(255, 210, 70, 0.28) !important;
-    border-bottom: 4px solid #d4af37 !important;
+  @media (min-width:900px){
+    .fm-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
   }
 
-  /* Medalla / contenedor de icono SVG sin emoji */
-  .saturn-icon-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 58px;
-    border-radius: 18px;
-    margin-bottom: 0.9rem;
-    background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
-    border: 1px solid rgba(255,255,255,0.28);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.35);
-    backdrop-filter: blur(6px);
+  .fm-bank-card{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.58 / 1;
+    min-height:212px;
+    border-radius:18px;
+    padding:16px 18px 14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#fff;
+    box-shadow:0 20px 35px -12px rgba(2,12,30,.65), 0 6px 12px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .25s ease, box-shadow .25s ease;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
-  .saturn-icon-badge svg {
-    width: 30px;
-    height: 30px;
-    stroke-width: 1.75;
-  }
-  .saturn-icon-badge.gold {
-    background: linear-gradient(145deg, rgba(11,46,89,0.16), rgba(11,46,89,0.06));
-    border-color: rgba(11,46,89,0.25);
-    color: #0b2e59;
-  }
-  .saturn-icon-badge.blue {
-    color: #ffd54a;
-  }
-  .saturn-icon-badge.dark {
-    color: #f5c542;
-    background: linear-gradient(145deg, rgba(245,197,66,0.18), rgba(245,197,66,0.04));
-    border-color: rgba(245,197,66,0.35);
+  .fm-bank-card:active{transform:scale(.985)}
+
+  /* Brillos y textura de tarjeta */
+  .fm-bank-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.03) 28%, transparent 42%);
+    pointer-events:none;
+    z-index:1;
   }
 
-  .saturn-title {
-    font-size: 1.35rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em;
+  /* Fondos de cada nivel */
+  .fm-card-blue{
+    background:
+      radial-gradient(circle at 85% 25%, rgba(0,140,255,.55) 0%, transparent 55%),
+      linear-gradient(135deg, #042452 0%, #0a4ca8 48%, #03193d 100%);
   }
-  .saturn-multiplier {
-    display: inline-block;
-    font-size: 1.9rem !important;
-    font-weight: 900 !important;
-    line-height: 1;
-    padding: 0.28rem 1rem;
-    border-radius: 9999px;
-    margin: 0.45rem 0;
-    letter-spacing: -0.02em;
+  .fm-card-gold{
+    background:
+      radial-gradient(circle at 82% 30%, rgba(255,245,180,.55) 0%, transparent 55%),
+      linear-gradient(135deg, #ffd742 0%, #f5b914 52%, #d89300 100%);
+    color:#092D62;
+    box-shadow:0 20px 35px -12px rgba(180,120,0,.55), 0 6px 12px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.75);
   }
-  .multiplier-gold {
-    color: #ffd700;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 215, 0, 0.28);
-    text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+  .fm-card-black{
+    background:
+      radial-gradient(circle at 85% 30%, rgba(255,205,80,.16) 0%, transparent 55%),
+      linear-gradient(135deg, #262626 0%, #101010 52%, #050505 100%);
+    border:1px solid rgba(245,185,20,.25);
   }
-  .multiplier-dark {
-    color: #0b2e59;
-    background: rgba(255, 255, 255, 0.38);
-    border: 1px solid rgba(11, 46, 89, 0.15);
+
+  /* Franja diagonal inferior */
+  .fm-card-ribbon{
+    position:absolute;
+    left:32%;
+    bottom:-28%;
+    width:46%;
+    height:58%;
+    transform:rotate(-32deg);
+    pointer-events:none;
+    z-index:1;
+    opacity:.85;
   }
-  .multiplier-black {
-    color: #ffd700;
-    background: rgba(255, 215, 0, 0.12);
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+  .fm-card-blue .fm-card-ribbon{
+    background:linear-gradient(90deg, rgba(0,153,255,.75), rgba(245,185,20,.75));
+  }
+  .fm-card-black .fm-card-ribbon{
+    background:linear-gradient(90deg, rgba(245,185,20,.08), rgba(245,185,20,.78), rgba(255,230,140,.9));
+  }
+  .fm-card-gold .fm-card-ribbon{display:none}
+
+  /* Ilustración grande derecha (cápsula + anillo) */
+  .fm-card-art{
+    position:absolute;
+    right:-14px;
+    top:14%;
+    width:52%;
+    height:82%;
+    pointer-events:none;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .fm-card-art svg{
+    width:100%;
+    height:100%;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.38));
+  }
+  .fm-card-gold .fm-card-art svg{
+    opacity:.26;
+    filter:none;
+  }
+
+  /* Círculos Mastercard abajo derecha */
+  .fm-mc{
+    position:absolute;
+    right:16px;
+    bottom:12px;
+    width:48px;
+    height:30px;
+    z-index:3;
+    pointer-events:none;
+  }
+  .fm-mc span{
+    position:absolute;
+    top:0;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+  }
+  .fm-mc span:first-child{left:0;background:#eb001b}
+  .fm-mc span:last-child{right:0;background:#f79e1b;mix-blend-mode:screen}
+  .fm-card-gold .fm-mc span:last-child{mix-blend-mode:multiply;opacity:.85}
+
+  /* Contenido en capas superiores */
+  .fm-row{
+    position:relative;
+    z-index:4;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+  }
+
+  /* Top izquierda: logo + FARMACIAS MADRID */
+  .fm-brand{
+    display:flex;
+    align-items:center;
+    gap:.45rem;
+  }
+  .fm-brand-logo{
+    width:30px;
+    height:30px;
+    flex-shrink:0;
+  }
+  .fm-brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .fm-brand-text .farm{
+    font-size:.48rem;
+    font-weight:800;
+    letter-spacing:.24em;
+    opacity:.9;
+  }
+  .fm-brand-text .madrid{
+    font-size:.86rem;
+    font-weight:900;
+    letter-spacing:.04em;
+    margin-top:2px;
+  }
+
+  /* Top derecha: Mi Cuenta */
+  .fm-account{
+    display:flex;
+    align-items:center;
+    gap:.45rem;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.01em;
+    opacity:.95;
+  }
+  .fm-account-divider{
+    width:1px;
+    height:18px;
+    background:currentColor;
+    opacity:.45;
+  }
+  .fm-account svg{width:17px;height:17px}
+
+  /* Corona Titán arriba derecha */
+  .fm-crown-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    line-height:1;
+    margin-right:.2rem;
+  }
+  .fm-crown-wrap svg{
+    width:20px;
+    height:20px;
+    color:#f5b914;
+    margin-bottom:2px;
+  }
+
+  /* Chip + Contactless */
+  .fm-chip-row{
+    position:relative;
+    z-index:4;
+    display:flex;
+    align-items:center;
+    gap:.55rem;
+    margin-top:.15rem;
+  }
+  .fm-chip{
+    width:42px;
+    height:30px;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  }
+  .fm-nfc{
+    width:22px;
+    height:22px;
+    opacity:.92;
+  }
+  .fm-card-gold .fm-nfc{color:#092D62}
+
+  /* Línea principal tipo número de tarjeta */
+  .fm-number-row{
+    position:relative;
+    z-index:4;
+    display:flex;
+    align-items:baseline;
+    gap:.55rem;
+    margin-top:.1rem;
+  }
+  .fm-number{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(1.05rem, 3.8vw, 1.35rem);
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:1.1;
+    text-shadow:0 1.5px 1px rgba(0,0,0,.38), 0 -1px 0 rgba(255,255,255,.22);
+    white-space:nowrap;
+  }
+  .fm-card-gold .fm-number{
+    text-shadow:0 1px 0 rgba(255,255,255,.65), 0 -1px 1px rgba(9,45,98,.3);
+  }
+  .fm-tier-pill{
+    font-size:.62rem;
+    font-weight:900;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:2px 7px;
+    border-radius:6px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.25);
+  }
+  .fm-card-gold .fm-tier-pill{
+    background:rgba(9,45,98,.12);
+    border-color:rgba(9,45,98,.22);
+  }
+  .fm-card-black .fm-tier-pill{
+    background:rgba(245,185,20,.16);
+    border-color:rgba(245,185,20,.35);
+    color:#f5b914;
+  }
+
+  /* Pie: vigencia / nivel y beneficio */
+  .fm-footer{
+    position:relative;
+    z-index:4;
+    padding-right:58px;
+  }
+  .fm-valid-label{
+    font-size:.46rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.78;
+    line-height:1.1;
+  }
+  .fm-valid-value{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.05em;
+    margin-top:1px;
+  }
+  .fm-holder{
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin-top:5px;
+    opacity:.95;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
 </style>
 
-</head>
-<body class="pb-24">
 
-<!-- HEADER -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<header class="sticky top-0 z-50 shadow-lg">
-  <div class="relative text-white px-3 pt-2 pb-4"
-       style="background: radial-gradient(circle at 85% 30%, rgba(8,121,201,.45), transparent 55%), linear-gradient(180deg,#092D62 0%,#0757A6 65%,#0879C9 100%); clip-path: ellipse(130% 100% at 50% 0%);">
-    <div class="max-w-md mx-auto flex items-center justify-between gap-1">
-      <div class="flex items-center gap-2">
-        <button class="p-1.5 rounded-full bg-white/10 text-white">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <img src="static/img/logos/logo-login.png" alt="Farmacias Madrid" style="height:4.5rem;width:auto;max-width:100%;object-fit:contain;">
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="btn-header-search" class="px-3 py-2 rounded-full bg-[#F5B914] text-[#092D62] text-xs font-black flex items-center gap-1 shadow">
-          <i data-lucide="search" class="w-4 h-4"></i> Buscar
-        </button>
-        <button class="p-2 rounded-full bg-white/10 relative">
-          <i data-lucide="bell" class="w-5 h-5"></i>
-          <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full"></span>
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
-
-
-<div id="search-panel" class="hidden bg-[#092D62] text-white px-4 py-3 shadow-lg">
-  <div class="max-w-6xl mx-auto flex items-center gap-2">
-    
-    <input id="search-panel-input" type="text" placeholder="Buscar medicamentos..." class="flex-1 rounded-lg px-3 py-2 text-sm text-[#092D62]" />
-    <button id="search-panel-btn" class="btn-gold px-4 py-2 text-sm">Buscar</button>
-    <button id="search-panel-close" class="p-2 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-  </div>
-</div>
-
-
-<!-- CARRUSEL PRINCIPAL -->
-<section class="relative w-full mt-0 px-0">
-  <div id="carousel" class="relative w-full aspect-[2.5/1] bg-[#092D62] overflow-hidden"></div>
-  
-</section>
+<style id="fm-carrusel-fix">
+  .fm-cards-grid{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    gap:.7rem !important;
+    padding:.2rem .1rem .9rem !important;
+    grid-template-columns:none !important;
+    scrollbar-width:none;
+  }
+  .fm-cards-grid::-webkit-scrollbar{display:none}
+  .fm-cards-grid > .fm-bank-card{
+    flex:0 0 72% !important;
+    max-width:260px !important;
+    min-width:220px !important;
+    scroll-snap-align:center;
+    aspect-ratio:1.58/1;
+    border-radius:15px !important;
+    padding:10px 12px 9px !important;
+    min-height:0 !important;
+  }
+  .fm-number{font-size:clamp(.85rem,3.1vw,1.05rem) !important;letter-spacing:.05em !important}
+  .fm-tier-pill{font-size:.5rem !important;padding:1px 5px !important}
+  .fm-chip{width:30px !important;height:22px !important}
+  .fm-nfc{width:16px !important;height:16px !important}
+  .fm-account{font-size:.54rem !important;gap:.25rem !important}
+  .fm-account svg{width:13px !important;height:13px !important}
+  .fm-holder,.fm-valid-value{font-size:.52rem !important}
+  .fm-valid-label{font-size:.44rem !important}
+  .fm-mc{width:34px !important;height:21px !important;right:10px !important;bottom:8px !important}
+  .fm-mc span{width:20px !important;height:20px !important}
+  .fm-card-art{width:44% !important;right:-8px !important;top:18% !important}
+  .fm-brand-logo{width:24px !important;height:24px !important}
+  .fm-brand-text .farm{font-size:.38rem !important}
+  .fm-brand-text .madrid{font-size:.68rem !important}
+</style>
 
 
 
-
-<!-- SERVICIOS -->
-<section class="max-w-6xl mx-auto px-4 py-6">
-  <div class="flex items-center gap-2 mb-1">
-    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-    <h2 class="text-xl font-black">Nuestros Servicios</h2>
-  </div>
-  <p class="text-sm text-slate-500 mb-4">Soluciones integrales para tu negocio</p>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-    <div class="card p-4 flex items-start gap-3"><i data-lucide="headset" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Asesoría Integral</p><p class="text-xs text-slate-500">Acompañamiento experto</p></div></div>
-    <div class="card p-4 flex items-start gap-3"><i data-lucide="bar-chart-3" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Información de Mercado</p><p class="text-xs text-slate-500">Datos y análisis del sector</p></div></div>
-    <div class="card p-4 flex items-start gap-3"><i data-lucide="map-pin" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Catálogo Nacional</p><p class="text-xs text-slate-500">Encuentra productos en todo México</p></div></div>
-    <div class="card p-4 flex items-start gap-3"><i data-lucide="shield-check" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Compra Segura</p><p class="text-xs text-slate-500">Transacciones confiables</p></div></div>
-  </div>
-</section>
-
-<!-- DESTACADOS -->
-<section class="max-w-6xl mx-auto px-4 py-4">
-  <div class="flex items-center justify-between mb-3">
-    <div class="flex items-center gap-2">
-      <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-      <h2 class="text-xl font-black">Productos Destacados</h2>
-    </div>
-    <a href="#catalogo" class="text-sm font-bold text-[#0757A6]">Ver catálogo completo →</a>
-  </div>
-  <div id="destacados-list" class="flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
-</section>
-
-<!-- ASESORÍA (con foto real) -->
-<section class="max-w-6xl mx-auto px-4 py-6">
-  <div class="rounded-2xl overflow-hidden shadow-xl bg-white grid md:grid-cols-2">
-    <img src="static/img/fotos/asesoria.jpg" alt="Asesoría farmacéutica" class="w-full h-56 md:h-full object-cover">
-    </div></section>
-
-
-
-<!-- MONEDEROS SATURNO (3 niveles) -->
-<section id="monederos" class="max-w-6xl mx-auto px-4 py-6">
-  <div class="flex items-center gap-2 mb-1">
-    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-    <h2 class="text-xl font-black">Monederos Saturno</h2>
-  </div>
-  <p class="text-sm text-slate-500 mb-4">Elige tu nivel y gana recompensas en cada compra</p>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <!-- Saturno Anillo (base azul+blanco) -->
-    <div class="rounded-2xl p-5 text-center shadow-lg bg-gradient-to-b from-[#092D62] to-[#0757A6] text-white border-b-4 border-[#F5B914]">
-      <div class="saturn-icon-badge blue">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5.5"/>
-    <ellipse cx="12" cy="12" rx="10.5" ry="3.8" transform="rotate(-22 12 12)"/>
-  </svg>
-</div>
-      <h3 class="text-lg font-black">Saturno Anillo</h3>
-      <p class="text-xs text-white/70 mb-2">El inicio de tu órbita</p>
-      <p class="text-2xl font-black text-[#F5B914]">1x</p>
-      <p class="text-[11px] text-white/70 mt-2">Gana 1 Saturno por compra.</p>
-    </div>
-    <!-- Saturno Tormenta (dorado) -->
-    <div class="rounded-2xl p-5 text-center shadow-lg bg-gradient-to-b from-[#F5B914] to-[#d99f00] text-[#092D62] border-b-4 border-[#092D62]">
-      <div class="saturn-icon-badge gold">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4-2.6 5.1L12 19l-4.4-3.9C6.2 14 5 12.4 5 10a7 7 0 0 1 7-7z"/>
-    <path d="M9.5 10.5a2.5 2.5 0 0 1 5 0"/>
-    <path d="M12 19v2"/>
-  </svg>
-</div>
-      <h3 class="text-lg font-black">Saturno Tormenta</h3>
-      <p class="text-xs text-[#092D62]/70 mb-2">Más peso en cada compra</p>
-      <p class="text-2xl font-black">1.5x</p>
-      <p class="text-[11px] text-[#092D62]/70 mt-2">Tus Saturnos valen 50% más.</p>
-    </div>
-    <!-- Saturno Titán (negro mate) -->
-    <div class="rounded-2xl p-5 text-center shadow-lg bg-[#1c1c1c] text-white border-b-4 border-[#F5B914]">
-      <div class="saturn-icon-badge dark">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 8l4.2 3.2L12 5l4.8 6.2L21 8l-1.6 10.2H4.6L3 8z"/>
-    <path d="M4.6 18.2h14.8"/>
-  </svg>
-</div>
-      <h3 class="text-lg font-black">Saturno Titán</h3>
-      <p class="text-xs text-white/60 mb-2">El máximo poder de recompensa</p>
-      <p class="text-2xl font-black text-[#F5B914]">2x</p>
-      <p class="text-[11px] text-white/60 mt-2">Duplica tus Saturnos en cada compra.</p>
-    </div>
-  </div>
-</section>
+<style id="fm-flotantes-orden">
+  /* Columna flotante única y limpia */
+  #flotantes{
+    position:fixed!important;
+    right:14px!important;
+    bottom:86px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:12px!important;
+    z-index:9997!important;
+  }
+  /* ARES arriba del carrito, sin tapar el botón de abajo */
+  #ares-fab{
+    position:fixed!important;
+    right:14px!important;
+    bottom:154px!important;
+    z-index:9998!important;
+  }
+  /* Ocultar botón viejo de WhatsApp (ya está dentro de ARES) */
+  #wa-float{display:none!important}
+  /* Footer más compacto y alineado */
+  footer .max-w-6xl{
+    padding-top:1.5rem!important;
+    padding-bottom:2.2rem!important;
+  }
+  footer img{
+    height:3.2rem!important;
+    width:auto!important;
+    margin-bottom:.6rem!important;
+  }
+  footer p{
+    line-height:1.45!important;
+  }
+</style>
 
 
+<style id="fm-home-clean-wallet">
+  /* Ocultar Mi Cuenta del scroll del Home */
+  #mi-cuenta{display:none!important}
+  body.fm-ver-cuenta #mi-cuenta{display:block!important}
+  body.fm-ver-cuenta > main > section:not(#mi-cuenta),
+  body.fm-ver-cuenta #carousel,
+  body.fm-ver-cuenta #monederos{display:none!important}
+
+  /* Wallet principal */
+  .fm-wallet-wrap{max-width:420px;margin:0 auto}
+  .fm-wallet-card{
+    position:relative;border-radius:20px;aspect-ratio:1.58/1;overflow:hidden;
+    background:radial-gradient(circle at 85% 25%,rgba(0,140,255,.55),transparent 55%),
+               linear-gradient(135deg,#042452 0%,#0a4ca8 48%,#03193d 100%);
+    color:#fff;box-shadow:0 22px 45px -14px rgba(9,45,98,.65),0 8px 16px rgba(0,0,0,.18);
+    padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .fm-wallet-card.gold{
+    background:radial-gradient(circle at 82% 30%,rgba(255,245,180,.55),transparent 55%),
+               linear-gradient(135deg,#ffd742 0%,#f5b914 52%,#d89300 100%);
+    color:#092D62;
+  }
+  .fm-wallet-card.black{
+    background:radial-gradient(circle at 85% 30%,rgba(255,205,80,.16),transparent 55%),
+               linear-gradient(135deg,#262626 0%,#101010 52%,#050505 100%);
+    border:1px solid rgba(245,185,20,.25);
+  }
+  .fm-wallet-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .fm-wallet-brand{display:flex;align-items:center;gap:.45rem}
+  .fm-wallet-brand img{width:28px;height:28px;border-radius:9999px;background:#fff;padding:2px;box-shadow:0 0 0 2px #F5B914}
+  .fm-wallet-brand strong{font-size:.78rem;font-weight:900;letter-spacing:.05em}
+  .fm-wallet-label{font-size:.46rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+  .fm-wallet-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1rem;font-weight:900;letter-spacing:.06em;margin-top:.2rem}
+  .fm-wallet-holder{font-size:.7rem;font-weight:800;text-transform:uppercase;margin-top:.1rem}
+  .fm-wallet-pill{font-size:.54rem;font-weight:900;padding:2px 8px;border-radius:9999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  .fm-wallet-chip{width:34px;height:24px;border-radius:6px;background:linear-gradient(135deg,#fff0a6,#e6b422,#9c6e08);border:1px solid #7d5b06}
+  .fm-wallet-art{position:absolute;right:-10px;top:14%;width:48%;height:80%;opacity:.85;pointer-events:none}
+  .fm-wallet-mc{position:absolute;right:14px;bottom:10px;display:flex;gap:-6px}
+  .fm-wallet-mc span{width:22px;height:22px;border-radius:50%;display:block}
+  .fm-wallet-mc span:first-child{background:#eb001b}
+  .fm-wallet-mc span:last-child{background:#f79e1b;margin-left:-8px;mix-blend-mode:screen}
+  .fm-wallet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.8rem}
+  .fm-wallet-stat{background:#fff;border-radius:14px;padding:.65rem .5rem;text-align:center;border:1px solid rgba(9,45,98,.07);box-shadow:0 6px 14px rgba(9,45,98,.06)}
+  .fm-wallet-stat strong{display:block;font-size:.95rem;font-weight:900;color:#092D62}
+  .fm-wallet-stat span{font-size:.56rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#7c8ba1}
+  .fm-wallet-progress{margin-top:.8rem;background:#fff;border-radius:14px;padding:.75rem;border:1px solid rgba(9,45,98,.07)}
+  .fm-wallet-progress .bar{height:8px;border-radius:9999px;background:#e6ecf5;overflow:hidden;margin-top:.4rem}
+  .fm-wallet-progress .fill{height:100%;background:linear-gradient(90deg,#092D62,#F5B914);width:42%}
+  .fm-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+  .fm-wallet-btn{display:flex;align-items:center;justify-content:center;padding:.7rem;border-radius:14px;font-size:.78rem;font-weight:900;text-decoration:none}
+  .fm-wallet-btn.primary{background:linear-gradient(135deg,#092D62,#0a4ca8);color:#fff}
+  .fm-wallet-btn.gold{background:linear-gradient(135deg,#ffd742,#f5b914);color:#092D62}
+</style>
 
 
+<style id="fm-footer-like-header">
+  footer.fm-footer-pro{
+    position:relative;
+    margin-top:2rem;
+    background:linear-gradient(135deg,#092D62 0%,#0757A6 55%,#0a6fd1 100%);
+    color:#fff;
+    overflow:hidden;
+  }
+  footer.fm-footer-pro::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18) 0%,transparent 55%);
+    pointer-events:none;
+  }
+  footer.fm-footer-pro .fm-footer-inner{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    margin:0 auto;
+    padding:34px 18px 46px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+  }
+  footer.fm-footer-pro .fm-footer-logo{height:120px;width:auto;max-width:360px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4));}
+  footer.fm-footer-pro .fm-footer-desc{
+    font-size:13px;
+    line-height:1.55;
+    color:rgba(255,255,255,.9);
+    max-width:540px;
+    margin:0;
+  }
+  footer.fm-footer-pro .fm-footer-contact{
+    font-size:12.5px;
+    line-height:1.6;
+    color:rgba(255,255,255,.88);
+  }
+</style>
 
-<!-- CATÁLOGO -->
-<section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
-  <div class="flex items-center gap-2 mb-1">
-    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-    <h2 class="text-xl font-black">Catálogo Nacional</h2>
-  </div>
-  <div class="flex gap-2 mb-4 mt-2">
-    <input id="search-cat" type="text" placeholder="Buscar medicamentos..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm" />
-    <button id="btn-buscar" class="btn-blue px-4 py-2 text-sm">Buscar</button>
-  </div>
-  <div id="catalogo-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-</section>
 
-<!-- COMPRA SEGURA (con foto real) -->
-<section class="max-w-6xl mx-auto px-4 py-8">
-  <div class="rounded-2xl overflow-hidden shadow-xl bg-[#092D62] text-white">
-    <img src="static/img/fotos/compra-segura.jpg" alt="Compra segura" class="w-full h-56 md:h-72 object-cover">
-    </div></section>
-
-
-<!-- MI CUENTA -->
-<section id="mi-cuenta" class="max-w-6xl mx-auto px-4 py-6">
-  <div class="flex items-center gap-2 mb-1">
-    <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span>
-    <h2 class="text-xl font-black">Mi Cuenta</h2>
-  </div>
-  <p class="text-sm text-slate-500 mb-4">Tus puntos Saturno, historial y donaciones</p>
-
-  <!-- Tarjeta de puntos -->
-  <div class="rounded-2xl p-5 bg-white border-2 border-[#F5B914] shadow-xl mb-4">
-    <div class="flex items-center justify-between mb-2">
-      <h3 class="text-lg font-black text-[#092D62]">Saturnos acumulados</h3>
-      <span class="text-2xl font-black text-[#079B78]" id="puntos-total">0</span>
-    </div>
-    <p class="text-xs text-slate-500 mb-3">Gana Saturnos con cada compra. Sube de nivel (Anillo → Tormenta → Titán) para multiplicar tus puntos.</p>
-    <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
-      <div class="bg-slate-50 rounded-xl p-2">
-        <p class="font-black text-[#092D62]">1x</p>
-        <p class="text-slate-500">Saturno Anillo</p>
-      </div>
-      <div class="bg-slate-50 rounded-xl p-2">
-        <p class="font-black text-[#F5B914]">1.5x</p>
-        <p class="text-slate-500">Saturno Tormenta</p>
-      </div>
-      <div class="bg-slate-50 rounded-xl p-2">
-        <p class="font-black text-[#1c1c1c]">2x</p>
-        <p class="text-slate-500">Saturno Titán</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Historial de puntos -->
-  <div class="rounded-2xl p-5 bg-white border border-slate-200 shadow-xl mb-4">
-    <h3 class="text-lg font-black text-[#092D62] mb-2">Historial de puntos</h3>
-    <div id="historial-puntos" class="text-xs text-slate-600 space-y-2">
-      <p class="text-slate-400">Aún no tienes movimientos de Saturnos.</p>
-    </div>
-  </div>
-
-  <!-- Donaciones -->
-  <div class="rounded-2xl p-5 bg-white border-2 border-[#F5B914] shadow-xl">
-    <h3 class="text-lg font-black text-[#092D62] mb-1">Donaciones</h3>
-    <p class="text-xs text-slate-500 mb-3">Apoya a pacientes que lo necesitan y recibe una tarjeta especial de agradecimiento.</p>
-    <a href="https://wa.me/527751450221?text=Quiero%20hacer%20una%20donaci%C3%B3n%20de%20medicamento%20de%20especialidad" target="_blank"
-       class="btn-gold px-5 py-3 text-sm inline-flex items-center gap-2">
-      Donar ahora <i data-lucide="heart" class="w-4 h-4"></i>
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
+<style id="fm-footer-watermark">
+  footer.fm-footer-pro{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#092D62 0%,#0757A6 55%,#0a6fd1 100%);
+    color:#fff;
+  }
+  footer.fm-footer-pro .fm-footer-watermark-img{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%) scale(3.77);
+      width:364%;
+      max-width:2600px;
+      height:auto;
+      opacity:.40;
+      filter:grayscale(0%) brightness(240%) saturate(234%);
+      pointer-events:none;
+      user-select:none;
+      z-index:1;
+    }
+  footer.fm-footer-pro .fm-footer-inner{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    margin:0 auto;
+    padding:44px 18px 52px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+  }
+  footer.fm-footer-pro .fm-footer-logo{display:none!important}
+  footer.fm-footer-pro .fm-footer-desc{
+    font-size:13px;line-height:1.55;color:rgba(255,255,255,.92);
+    max-width:540px;margin:0;
+  }
+  footer.fm-footer-pro .fm-footer-contact{
+    font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.9);
+  }
+</style>
 
 
 
 
+<link rel="stylesheet" href="/static/css/ares.css">
 
-<footer class="relative mt-8 overflow-hidden bg-[#092D62] text-white">
-  <!-- Onda blanca diagonal/ondulatoria que cruza el logo -->
-  <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 200">
-    <path d="M0,0 L1440,0 L1440,40 C1180,80 960,30 720,70 C500,110 300,60 0,90 Z" fill="#ffffff"/>
-  </svg>
-  <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row justify-between gap-6">
-    <div>
-      <img src="static/img/logos/logo-madrid.png" class="h-12 w-auto mb-2" alt="Farmacias Madrid">
-      <p class="text-xs text-white/70 max-w-xs">Especialistas en medicamentos biotecnológicos y de alta especialidad médica. Compromiso total con la salud de nuestros pacientes.</p>
-    </div>
-    <div class="text-xs text-white/70">
-      <p>Guadalajara, Jalisco · +52 33 3330 2144</p>
-      <p>hola@vitaminaonline.com.mx</p>
-    </div>
-  </div>
-</footer>
 
-<!-- NAV INFERIOR -->
-<nav class="fixed bottom-0 inset-x-0 bg-[#092D62] text-white flex justify-around items-center py-2 z-50 shadow-2xl">
-  <a href="#" class="flex flex-col items-center text-[10px] font-bold text-[#F5B914]"><i data-lucide="home" class="w-5 h-5"></i>Inicio</a>
-  <a href="#catalogo" class="flex flex-col items-center text-[10px]"><i data-lucide="layout-grid" class="w-5 h-5"></i>Catálogo</a>
-  <a href="#servicios" class="flex flex-col items-center text-[10px]"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Mercado</a>
-  <a href="#asesoria" class="flex flex-col items-center text-[10px]"><i data-lucide="headset" class="w-5 h-5"></i>Asesoría</a>
-  <a href="#cuenta-donaciones" onclick="mostrarDonaciones()" class="flex flex-col items-center text-[10px]"><i data-lucide="user" class="w-5 h-5"></i>Mi Cuenta</a>
-</nav>
 
-<script>
-  lucide.createIcons();
 
-  
-  
-  let banners = [], idx = 0;
-  async function initCarousel() {
-    const res = await fetch('banners.json');
-    banners = await res.json();
-    const cont = document.getElementById('carousel');
+<style id="fm-tarjetas-img">
+  .fm-cards-grid{
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    gap:.7rem!important;padding:.2rem .1rem .8rem!important;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .fm-cards-grid::-webkit-scrollbar{display:none}
+  .fm-tarjeta-link{
+    flex:0 0 72%;
+    max-width:270px;
+    scroll-snap-align:center;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 14px 28px rgba(9,45,98,.35);
+    display:block;
+  }
+  .fm-tarjeta-img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:16px;
+  }
+</style>
 
-    cont.innerHTML = banners.map((b, i) => `
-      <a href="${b.link || '#'}" class="carousel-slide absolute inset-0 transition-opacity duration-700 ${i===0?'opacity-100':'opacity-0'}">
-        <img src="${b.imagen}" class="${b.imagen.includes('banner-3') || b.imagen.includes('banner-4') ? 'w-full h-full object-contain bg-[#092D62]' : 'w-full h-full object-cover'}" onerror="this.src='static/img/logos/logo-madrid.png'">
-      </a>`).join('') + `
-      <button id="prevBanner" class="absolute left-2 top-1/2 -translate-y-1/2 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-      <button id="nextBanner" class="absolute right-2 top-1/2 -translate-y-1/2 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-    `;
 
-    document.getElementById('prevBanner').onclick = () => show((idx - 1 + banners.length) % banners.length);
-    document.getElementById('nextBanner').onclick = () => show((idx + 1) % banners.length);
+<style id="fm-tarjetas-grandes-reverso">
+  /* Carrusel horizontal: una tarjeta grande por slide */
+  .fm-cards-grid{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    gap:0.9rem!important;
+    padding:0.2rem 0 0.9rem!important;
+    margin:0 -12px!important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .fm-cards-grid::-webkit-scrollbar{display:none}
 
-    lucide.createIcons();
-    setInterval(() => show((idx + 1) % banners.length), 20000);
+  .fm-tarjeta-link{
+    flex:0 0 100%!important;
+    max-width:100%!important;
+    scroll-snap-align:center;
+    border-radius:18px!important;
+    overflow:hidden;
+    box-shadow:0 20px 38px -12px rgba(9,45,98,.45);
+    display:block;
+    background:transparent;
+    transition:transform .2s ease;
+  }
+  .fm-tarjeta-link:active{transform:scale(.985)}
+
+  .fm-tarjeta-img{
+    width:100%!important;
+    height:auto!important;
+    display:block;
+    border-radius:18px;
   }
 
-  function show(i) {
-    idx = i;
-    document.querySelectorAll('.carousel-slide').forEach((el, k) => {
-      el.classList.toggle('opacity-100', k === i);
-      el.classList.toggle('opacity-0', k !== i);
-    });
-  }
+  /* Modal reverso */
+  #fm-reverso-overlay{position:fixed;inset:0;z-index:99999;background:rgba(9,45,98,.55);display:none;align-items:center;justify-content:center;padding:18px}
+  #fm-reverso-overlay.open{display:flex}
+  .fm-reverso-card{width:100%;max-width:420px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4);animation:fmPop .22s ease}
+  @keyframes fmPop{from{transform:scale(.94);opacity:.6}to{transform:scale(1);opacity:1}}
+  .fm-reverso-top{background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+  .fm-reverso-top strong{font-size:15px;font-weight:900}
+  .fm-reverso-top button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;width:32px;height:32px;border-radius:999px;font-weight:900;cursor:pointer}
+  .fm-reverso-body{padding:16px}
+  .fm-reverso-stripe{height:44px;background:linear-gradient(90deg,#0b0f19,#222b3a,#0b0f19);border-radius:8px;margin-bottom:14px}
+  .fm-reverso-sign{height:34px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-bottom:14px}
+  .fm-reverso-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .fm-reverso-field{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px}
+  .fm-reverso-field small{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+  .fm-reverso-field strong{font-size:13px;font-weight:900;color:#092D62}
+  .fm-reverso-qr{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px}
+  .fm-reverso-qr svg{width:64px;height:64px;flex-shrink:0}
+  .fm-reverso-qr div strong{display:block;font-size:13px;font-weight:900;color:#092D62}
+  .fm-reverso-qr div span{font-size:11px;color:#64748b}
+  .fm-reverso-beneficios{background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.45}
+  .fm-reverso-beneficios strong{color:#F5B914;display:block;font-size:12px;margin-bottom:4px}
+  .fm-reverso-foto{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0}
+  .fm-reverso-foto img{width:100%;height:auto;display:block}
+</style>
 
-  initCarousel();
 
 
 
-  async function cargarProductos(){
-    try{
-      const res = await fetch('/api/productos?limit=20');
-      const data = await res.json();
-      const items = data.productos || data.products || data || [];
-      const html = items.map(p=>`
-        <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')">
-          <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2">
-            <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'">
-          </div>
-          <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span>
-          <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p>
-          <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p>
-          <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p>
-          <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button>
-        </div>`).join('');
-      document.getElementById('catalogo-list').innerHTML = html;
-      document.getElementById('destacados-list').innerHTML = html;
-      lucide.createIcons();
-    }catch(e){ console.error(e); }
-  }
-  cargarProductos();
+
+
+
+
+
+
+
+
+
+
+<style id="fm-wallet-final-v2">
+  /* Home normal: mi-wallet oculto */
+  body:not(.fm-ver-wallet) #mi-wallet{display:none!important;}
+  body:not(.fm-ver-cuenta) #mi-cuenta{display:none!important;}
+
+  /* Mi Wallet activo: solo el módulo wallet */
+  body.fm-ver-wallet #mi-wallet{display:block!important;max-width:1100px;margin:0 auto;padding:16px 14px 100px;}
+  body.fm-ver-wallet > section:not(#mi-wallet),
+  body.fm-ver-wallet header,
+  body.fm-ver-wallet footer{display:none!important;}
+
+  /* Estilos compartidos de tarjetas de nivel */
+  .fm-w-home-niveles,
+  .fm-w-niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .fm-w-nivel-card{background:#fff;border-radius:18px;padding:12px;border:1px solid #E2E8F0;box-shadow:0 10px 22px rgba(9,45,98,.08);text-align:center;cursor:pointer;}
+  .fm-w-nivel-card img{width:100%;max-height:96px;object-fit:contain;display:block;margin:0 auto 8px;}
+  .fm-w-nivel-card h3{font-size:13px;font-weight:900;color:#092D62;margin:0;}
+  .fm-nivel-mult{font-size:11px;font-weight:900;color:#F5B914;margin:4px 0 8px;}
+  .fm-w-nivel-card ul{text-align:left;font-size:10px;color:#475569;padding-left:14px;margin:0 0 10px;line-height:1.45;}
+  .fm-nivel-btn{background:#092D62;color:#fff;border:none;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:900;width:100%;cursor:pointer;}
+  .fm-nivel-anillo{border-top:4px solid #0757A6;}
+  .fm-nivel-tormenta{border-top:4px solid #F5B914;}
+  .fm-nivel-titan{border-top:4px solid #111;}
+
+  .fm-w-progress-box{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:0 8px 18px rgba(9,45,98,.06);}
+  .fm-w-progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#092D62;margin-bottom:6px;}
+  .fm-w-bar{height:9px;border-radius:999px;background:#E2E8F0;overflow:hidden;}
+  .fm-w-fill{height:100%;background:linear-gradient(90deg,#F5B914,#FFD54A);border-radius:999px;}
+
+  .fm-w-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .fm-w-title{display:flex;align-items:center;gap:8px;}
+  .fm-w-title .bar{width:5px;height:28px;background:#F5B914;border-radius:999px;display:inline-block;}
+  .fm-w-title h2{font-size:22px;font-weight:900;color:#092D62;margin:0;}
+  .fm-w-title p{font-size:12px;color:#64748B;margin:2px 0 0;}
+  .fm-w-edit{border:1.5px solid #CBD5E1;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;color:#092D62;background:#fff;}
+</style>
+
+
+<style id="fm-wallet-main-card">
+  .fm-w-card-main{background:#fff;border-radius:22px;padding:16px;box-shadow:0 18px 36px -14px rgba(9,45,98,.4);border:1px solid #E2E8F0;margin-bottom:14px;}
+  .fm-w-card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .fm-w-avatar{position:relative;width:72px;height:72px;flex-shrink:0;}
+  .fm-w-avatar img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #F5B914;}
+  .fm-w-cam{position:absolute;right:-4px;bottom:-4px;background:#0757A6;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff;}
+  .fm-w-user h3{font-size:16px;font-weight:900;color:#092D62;margin:0;}
+  .fm-w-badge{display:inline-block;background:#092D62;color:#F5B914;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;margin:4px 0;}
+  .fm-w-user p{font-size:11px;color:#64748B;margin:0;line-height:1.35;}
+  .fm-w-user p strong{color:#092D62;}
+  .fm-w-qr{margin-left:auto;}
+  .fm-w-qr svg{width:52px;height:52px;}
+  .fm-w-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#F8FAFC;border-radius:14px;padding:12px 8px;margin-bottom:12px;text-align:center;}
+  .fm-w-card-stats small{display:block;font-size:10px;font-weight:800;color:#64748B;margin-bottom:2px;}
+  .fm-w-card-stats strong{font-size:18px;font-weight:900;color:#092D62;}
+  .fm-w-progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#092D62;margin-bottom:4px;}
+  .fm-w-bar{height:9px;border-radius:999px;background:#E2E8F0;overflow:hidden;}
+  .fm-w-fill{height:100%;background:linear-gradient(90deg,#F5B914,#FFD54A);border-radius:999px;}
+</style>
+
+
+<style id="fm-wallet-completo">
+  #mi-wallet{display:none!important;max-width:520px;margin:0 auto;padding:18px 14px 110px;}
+  body.fm-ver-wallet #mi-wallet{display:block!important;}
+  body.fm-ver-wallet > section:not(#mi-wallet),
+  body.fm-ver-wallet header,
+  body.fm-ver-wallet footer{display:none!important;}
+
+  .fm-w-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .fm-w-title{display:flex;align-items:center;gap:8px;}
+  .fm-w-title .bar{width:5px;height:28px;background:#F5B914;border-radius:999px;display:inline-block;}
+  .fm-w-title h2{font-size:22px;font-weight:900;color:#092D62;margin:0;}
+  .fm-w-title p{font-size:12px;color:#64748B;margin:2px 0 0;}
+  .fm-w-edit{border:1.5px solid #CBD5E1;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;color:#092D62;background:#fff;}
+
+  .fm-w-card-main{background:#fff;border-radius:22px;padding:16px;box-shadow:0 18px 36px -14px rgba(9,45,98,.4);border:1px solid #E2E8F0;margin-bottom:14px;}
+  .fm-w-card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .fm-w-avatar{position:relative;width:70px;height:70px;flex-shrink:0;}
+  .fm-w-avatar img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #F5B914;}
+  .fm-w-cam{position:absolute;right:-4px;bottom:-4px;background:#0757A6;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;border:2px solid #fff;}
+  .fm-w-user h3{font-size:16px;font-weight:900;color:#092D62;margin:0;}
+  .fm-w-badge{display:inline-block;background:#092D62;color:#F5B914;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;margin:4px 0;}
+  .fm-w-user p{font-size:11px;color:#64748B;margin:0;line-height:1.35;}
+  .fm-w-user p strong{color:#092D62;}
+  .fm-w-qr{margin-left:auto;}
+  .fm-w-qr svg{width:50px;height:50px;}
+  .fm-w-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#F8FAFC;border-radius:14px;padding:12px 8px;margin-bottom:12px;text-align:center;}
+  .fm-w-card-stats small{display:block;font-size:10px;font-weight:800;color:#64748B;margin-bottom:2px;}
+  .fm-w-card-stats strong{font-size:17px;font-weight:900;color:#092D62;}
+  .fm-w-progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#092D62;margin-bottom:4px;}
+  .fm-w-bar{height:9px;border-radius:999px;background:#E2E8F0;overflow:hidden;}
+  .fm-w-fill{height:100%;background:linear-gradient(90deg,#F5B914,#FFD54A);border-radius:999px;}
+
+  /* Resumen de compras */
+  .fm-w-compras-box{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 8px 18px rgba(9,45,98,.06);}
+  .fm-w-compras-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .fm-w-compras-header .bar{width:4px;height:18px;background:#F5B914;border-radius:999px;display:inline-block;}
+  .fm-w-compras-header h3{font-size:14px;font-weight:900;color:#092D62;margin:0;}
+  .fm-w-compras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;}
+  .fm-w-compra-item{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 6px;}
+  .fm-w-compra-item small{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#64748B;margin-bottom:2px;}
+  .fm-w-compra-item strong{font-size:13px;font-weight:900;color:#092D62;}
+
+  /* 3 tarjetas de nivel */
+  .fm-w-home-niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+  .fm-w-nivel-card{background:#fff;border-radius:16px;padding:10px;border:1px solid #E2E8F0;box-shadow:0 8px 18px rgba(9,45,98,.08);text-align:center;cursor:pointer;}
+  .fm-w-nivel-card img{width:100%;max-height:72px;object-fit:contain;display:block;margin:0 auto 6px;}
+  .fm-w-nivel-card h3{font-size:11px;font-weight:900;color:#092D62;margin:0;}
+  .fm-nivel-mult{font-size:10px;font-weight:900;color:#F5B914;margin:3px 0 6px;}
+  .fm-w-nivel-card ul{text-align:left;font-size:9px;color:#475569;padding-left:12px;margin:0 0 8px;line-height:1.35;}
+  .fm-nivel-btn{background:#092D62;color:#fff;border:none;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:900;width:100%;cursor:pointer;}
+  .fm-nivel-anillo{border-top:3px solid #0757A6;}
+  .fm-nivel-tormenta{border-top:3px solid #F5B914;}
+  .fm-nivel-titan{border-top:3px solid #111;}
+
+  /* Accesos en fila */
+  .fm-w-actions{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:8px!important;margin:0 0 14px!important;}
+  .fm-w-action{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:8px 2px;text-align:center;text-decoration:none;color:#092D62;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70px;box-shadow:0 6px 14px rgba(9,45,98,.06);}
+  .fm-w-action svg,.fm-w-action i{width:18px!important;height:18px!important;margin:0 auto 4px!important;color:#0757A6;display:block;}
+  .fm-w-action span{font-size:9px;font-weight:800;line-height:1.1;display:block;}
+
+  /* Banner y pedido rápido */
+  .fm-w-banner{border-radius:18px;background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .fm-w-banner h3{font-size:16px;font-weight:900;margin:0;}
+  .fm-w-banner h3 span{color:#F5B914;}
+  .fm-w-banner p{font-size:10px;opacity:.85;margin:3px 0 0;}
+  .fm-w-banner a{background:#F5B914;color:#092D62;font-weight:900;font-size:11px;padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;}
+  .fm-w-quick{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 18px rgba(9,45,98,.06);text-decoration:none;color:#092D62;}
+  .fm-w-quick strong{display:block;font-size:13px;font-weight:900;}
+  .fm-w-quick span{font-size:10px;color:#64748B;}
+</style>
+
+
+
+
+
+
+
+
+<style id="fm-reverso-backend-css">
+  #fm-reverso-overlay{position:fixed;inset:0;z-index:99999;background:rgba(9,45,98,.6);display:none;align-items:center;justify-content:center;padding:18px}
+  #fm-reverso-overlay.open{display:flex}
+  .fm-reverso-card{width:100%;max-width:440px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:fmPop .22s ease}
+  @keyframes fmPop{from{transform:scale(.94);opacity:.6}to{transform:scale(1);opacity:1}}
+  .fm-reverso-top{background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+  .fm-reverso-top strong{font-size:15px;font-weight:900}
+  .fm-reverso-top button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;width:32px;height:32px;border-radius:999px;font-weight:900;cursor:pointer}
+  .fm-reverso-body{padding:14px}
+  .fm-reverso-foto{width:100%;margin:0 auto 12px;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 14px 28px -10px rgba(9,45,98,.4)}
+  .fm-reverso-foto img{width:100%;height:auto;display:block}
+  .fm-reverso-avatar-row{display:flex;align-items:center;gap:10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .fm-reverso-avatar-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #F5B914}
+  .fm-reverso-avatar-row strong{display:block;font-size:13px;font-weight:900;color:#092D62}
+  .fm-reverso-avatar-row span{font-size:11px;color:#64748B}
+  .fm-reverso-overlay-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .fm-reverso-field{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px}
+  .fm-reverso-field small{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+  .fm-reverso-field strong{font-size:12px;font-weight:900;color:#092D62;word-break:break-all}
+  .fm-reverso-beneficios{background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.45}
+  .fm-reverso-beneficios strong{color:#F5B914;display:block;font-size:12px;margin-bottom:4px}
+</style>
+
+
+<script id="fm-auth-usuario-id">
+(function(){
+  // Guardar usuario_id si viene de login o de la URL
+  const params = new URLSearchParams(window.location.search);
+  const uid = params.get('usuario_id') || localStorage.getItem('usuario_id') || 'demo';
+  localStorage.setItem('usuario_id', uid);
+
+  // Función global para leer el usuario actual
+  window.getUsuarioId = function(){
+    return localStorage.getItem('usuario_id') || 'demo';
+  };
+})();
 </script>
 
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const btnHeader = document.getElementById('btn-header-search');
-    const panel = document.getElementById('search-panel');
-    const panelInput = document.getElementById('search-panel-input');
-    const panelBtn = document.getElementById('search-panel-btn');
-    const panelClose = document.getElementById('search-panel-close');
-    const inputCat = document.getElementById('search-cat');
-    const btnBuscar = document.getElementById('btn-buscar');
 
-    // 1) Botón Buscar del header -> abre/cierra panel y enfoca
-    btnHeader?.addEventListener('click', () => {
-      if (!panel) return;
-      panel.classList.toggle('hidden');
-      if (!panel.classList.contains('hidden')) panelInput?.focus();
-    });
 
-    // 2) Función de filtrado real desde /api/productos
-    
-async function filtrar(q) {
-  try {
-    const res = await fetch('/api/productos?limit=100000');
-    const data = await res.json();
-    let todos = data.productos || data.products || data || [];
-    // Quitar duplicados por nombre normalizado
-    const vistos = new Set();
-    todos = todos.filter(p => {
-      const k = (p.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-      if (vistos.has(k)) return false;
-      vistos.add(k);
-      return true;
-    });
 
-    const normalizar = (t) => (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+<style id="fm-carrito-super">
+  /* Toast */
+  #fm-toast-container{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  .fm-toast{background:#092D62;color:#fff;padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 12px 24px rgba(0,0,0,.35);animation:fmToastIn .25s ease;display:flex;align-items:center;gap:8px}
+  .fm-toast .check{color:#F5B914;font-weight:900}
+  @keyframes fmToastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 
-    function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      if (!m) return n; if (!n) return m;
-      const dp = Array.from({length: m+1}, () => Array(n+1).fill(0));
-      for (let i=0;i<=m;i++) dp[i][0]=i;
-      for (let j=0;j<=n;j++) dp[0][j]=j;
-      for (let i=1;i<=m;i++) for (let j=1;j<=n;j++) {
-        dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1] + (a[i-1]===b[j-1]?0:1));
-      }
-      return dp[m][n];
-    }
+  /* Pantalla carrito */
+  #fm-carrito-screen{display:none!important;position:fixed;inset:0;z-index:99998;background:#F4F7FC;overflow-y:auto;padding:0 0 120px}
+  body.fm-ver-carrito #fm-carrito-screen{display:block!important}
+  body.fm-ver-carrito > header,
+  body.fm-ver-carrito > section,
+  body.fm-ver-carrito > footer{display:none!important}
 
-    const qn = normalizar(q);
-    let resultados = [];
+  .fm-cart-header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#092D62,#0757A6);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+  .fm-cart-header h2{margin:0;font-size:18px;font-weight:900}
+  .fm-cart-header button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 12px;font-weight:900;font-size:12px;cursor:pointer}
 
-    if (qn) {
-      resultados = todos.map(prod => {
-        const nombre = normalizar(prod.nombre);
-        const principio = normalizar(prod.principio_activo);
-        const texto = nombre + ' ' + principio;
-        const dist = Math.min(
-          levenshtein(qn, nombre.slice(0, qn.length + 4)),
-          levenshtein(qn, principio.slice(0, qn.length + 4)),
-          texto.includes(qn) ? 0 : 999
-        );
-        return { prod, dist };
-      })
-      .filter(x => x.dist <= Math.max(3, Math.floor(qn.length / 2)))
-      .sort((a,b) => a.dist - b.dist)
-      .map(x => x.prod);
-    } else {
-      resultados = todos;
-    }
+  .fm-cart-items{padding:14px;display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto}
+  .fm-cart-item{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 14px rgba(9,45,98,.06)}
+  .fm-cart-item img{width:64px;height:64px;object-fit:contain;background:#F8FAFC;border-radius:12px;padding:4px;flex-shrink:0}
+  .fm-cart-item .info{flex:1;min-width:0}
+  .fm-cart-item .info h3{font-size:13px;font-weight:900;color:#092D62;margin:0 0 2px}
+  .fm-cart-item .info p{font-size:11px;color:#64748B;margin:0 0 6px}
+  .fm-cart-item .info .price{font-size:13px;font-weight:900;color:#092D62}
+  .fm-cart-item .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .fm-cart-item .qty button{width:26px;height:26px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;font-weight:900;color:#092D62;cursor:pointer}
+  .fm-cart-item .qty span{font-size:13px;font-weight:900;color:#092D62;min-width:18px;text-align:center}
+  .fm-cart-item .remove{background:transparent;border:none;color:#EF4444;font-weight:900;font-size:12px;cursor:pointer;margin-left:auto}
 
-    const html = resultados.slice(0, 60).map(p => `
-      <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')">
-        <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2">
-          <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'">
-        </div>
-        <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span>
-        <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p>
-        <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p>
-        <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p>
-        <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button>
-      </div>`).join('');
+  .fm-cart-summary{max-width:520px;margin:14px auto 0;padding:0 14px}
+  .fm-cart-summary-card{background:#fff;border-radius:18px;padding:14px;border:1px solid #E2E8F0;box-shadow:0 8px 18px rgba(9,45,98,.06)}
+  .fm-cart-row{display:flex;justify-content:space-between;font-size:13px;color:#092D62;margin-bottom:6px}
+  .fm-cart-row.total{font-size:16px;font-weight:900;border-top:1px solid #E2E8F0;padding-top:10px;margin-top:10px}
+  .fm-cart-confirm{width:100%;margin-top:12px;background:linear-gradient(135deg,#F5B914,#FFD54A);color:#092D62;border:none;border-radius:14px;padding:13px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(245,185,20,.6)}
+  .fm-cart-empty{padding:60px 20px;text-align:center;color:#64748B;font-weight:800}
+</style>
 
-    document.getElementById('catalogo-list').innerHTML = html;
-    document.getElementById('destacados-list').innerHTML = html;
-    // Scroll al catálogo para ver resultados
-    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
-    if (resultados && resultados.length >= 1) verFicha(encodeURIComponent(resultados[0].nombre||''));
-    if (resultados && resultados.length === 1) verFicha(encodeURIComponent(resultados[0].nombre||''));
-    lucide.createIcons();
-  } catch (e) {
-    console.error('Error filtrando', e);
+
+<style id="fm-ares-drag-fix">
+  #ares-fab{
+    position:fixed!important;
+    z-index:2147483000!important;
+    touch-action:none!important;
+    cursor:grab;
+    user-select:none;
   }
-}
+  #ares-fab.dragging{cursor:grabbing;transition:none!important}
+</style>
 
 
-    // 3) Buscar desde panel
-    panelBtn?.addEventListener('click', () => filtrar((panelInput?.value || '').trim()));
-    panelInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') filtrar((panelInput?.value || '').trim());
-    });
-    panelClose?.addEventListener('click', () => panel?.classList.add('hidden'));
+<style id="fm-cart-success-css">
+  .fm-cart-success{
+    max-width:440px;margin:40px auto;padding:24px 20px;text-align:center;
+    background:#fff;border-radius:22px;border:1px solid #E2E8F0;
+    box-shadow:0 18px 36px -14px rgba(9,45,98,.35);
+  }
+  .fm-cart-success-icon{
+    font-size:52px;line-height:1;margin-bottom:8px;
+  }
+  .fm-cart-success h2{
+    font-size:20px;font-weight:900;color:#092D62;margin:0 0 6px;
+  }
+  .fm-cart-success p{
+    font-size:13px;color:#64748B;margin:0 0 16px;
+  }
+  .fm-cart-success-box{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    background:#F8FAFC;border-radius:14px;padding:12px 8px;margin-bottom:18px;
+  }
+  .fm-cart-success-box small{
+    display:block;font-size:9px;font-weight:800;text-transform:uppercase;color:#64748B;margin-bottom:4px;
+  }
+  .fm-cart-success-box strong{
+    font-size:14px;font-weight:900;color:#092D62;
+  }
+  .fm-cart-success-actions{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+  .fm-btn-primary{
+    background:linear-gradient(135deg,#F5B914,#FFD54A);color:#092D62;border:none;
+    border-radius:14px;padding:12px;font-weight:900;font-size:13px;cursor:pointer;
+    box-shadow:0 8px 18px -8px rgba(245,185,20,.6);
+  }
+  .fm-btn-secondary{
+    background:#fff;color:#092D62;border:1.5px solid #CBD5E1;
+    border-radius:14px;padding:12px;font-weight:900;font-size:13px;cursor:pointer;
+  }
+</style>
 
-    // 4) Buscar desde catálogo
-    btnBuscar?.addEventListener('click', () => filtrar((inputCat?.value || '').trim()));
-    inputCat?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') filtrar((inputCat?.value || '').trim());
+<style id="fm-scanner-css">
+  #fm-scanner-fab{
+    position:fixed; bottom:88px; right:16px; z-index:9998;
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg,#092D62,#0757A6); color:#fff;
+    border:none; box-shadow:0 10px 24px -8px rgba(9,45,98,.65);
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; cursor:pointer;
+  }
+  #fm-scanner-fab:active{transform:scale(.94)}
+  #fm-scanner-modal{
+    position:fixed; inset:0; z-index:9999; background:rgba(9,45,98,.92);
+    display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px;
+  }
+  #fm-scanner-modal.open{display:flex}
+  #fm-scanner-video-wrap{
+    position:relative; width:100%; max-width:420px; aspect-ratio:1/1;
+    background:#000; border-radius:18px; overflow:hidden;
+  }
+  #fm-scanner-video{width:100%; height:100%; object-fit:cover}
+  #fm-scanner-frame{
+    position:absolute; inset:12%; border:3px solid #F5B914; border-radius:14px;
+    box-shadow:0 0 0 9999px rgba(0,0,0,.35);
+    pointer-events:none;
+  }
+  #fm-scanner-status{
+    margin-top:14px; color:#fff; font-weight:800; font-size:13px; text-align:center; min-height:18px;
+  }
+  #fm-scanner-close{
+    margin-top:14px; background:#fff; color:#092D62; border:none;
+    border-radius:999px; padding:10px 22px; font-weight:900; font-size:13px; cursor:pointer;
+  }
+  .fm-toast-scanner{
+    position:fixed; bottom:160px; left:50%; transform:translateX(-50%);
+    background:#092D62; color:#fff; padding:10px 16px; border-radius:12px;
+    font-weight:800; font-size:13px; z-index:10000; box-shadow:0 10px 24px rgba(0,0,0,.3);
+  }
+</style>
+</head>
+<body class="pb-24"> <!-- HEADER --> <header class="sticky top-0 z-50 shadow-lg"> <div class="relative text-white px-3 pt-2 pb-4" style="background: radial-gradient(circle at 85% 30%, rgba(8,121,201,.45), transparent 55%), linear-gradient(180deg,#092D62 0%,#0757A6 65%,#0879C9 100%); clip-path: ellipse(130% 100% at 50% 0%);"> <div class="max-w-md mx-auto flex items-center justify-between gap-1"> <div class="flex items-center gap-2"> <button class="p-1.5 rounded-full bg-white/10 text-white"> <i data-lucide="menu" class="w-5 h-5"></i> </button> <img src="static/img/logos/logo-login.png" alt="Farmacias Madrid" style="height:4.5rem;width:auto;max-width:100%;object-fit:contain;"> </div> <div class="flex items-center gap-2"> <button id="btn-header-search" class="px-3 py-2 rounded-full bg-[#F5B914] text-[#092D62] text-xs font-black flex items-center gap-1 shadow"> <i data-lucide="search" class="w-4 h-4"></i> Buscar </button> <button class="p-2 rounded-full bg-white/10 relative"> <i data-lucide="bell" class="w-5 h-5"></i> <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full"></span> </button> </div> </div> </div>
+</header> <div id="search-panel" class="hidden bg-[#092D62] text-white px-4 py-3 shadow-lg"> <div class="max-w-6xl mx-auto flex items-center gap-2"> <input id="search-panel-input" type="text" placeholder="Buscar medicamentos..." class="flex-1 rounded-lg px-3 py-2 text-sm text-[#092D62]" /> <button id="search-panel-btn" class="btn-gold px-4 py-2 text-sm">Buscar</button> <button id="search-panel-close" class="p-2 text-white"><i data-lucide="x" class="w-5 h-5"></i></button> </div>
+</div> <!-- CARRUSEL PRINCIPAL -->
+<section class="relative w-full mt-0 px-0"> <div id="carousel" class="relative w-full aspect-[2.5/1] bg-[#092D62] overflow-hidden"></div> </section> <!-- SERVICIOS -->
+<section class="max-w-6xl mx-auto px-4 py-6"> <div class="flex items-center gap-2 mb-1"> <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span> <h2 class="text-xl font-black">Nuestros Servicios</h2> </div> <p class="text-sm text-slate-500 mb-4">Soluciones integrales para tu negocio</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="card p-4 flex items-start gap-3"><i data-lucide="headset" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Asesoría Integral</p><p class="text-xs text-slate-500">Acompañamiento experto</p></div></div> <div class="card p-4 flex items-start gap-3"><i data-lucide="bar-chart-3" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Información de Mercado</p><p class="text-xs text-slate-500">Datos y análisis del sector</p></div></div> <div class="card p-4 flex items-start gap-3"><i data-lucide="map-pin" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Catálogo Nacional</p><p class="text-xs text-slate-500">Encuentra productos en todo México</p></div></div> <div class="card p-4 flex items-start gap-3"><i data-lucide="shield-check" class="text-[#0757A6] w-7 h-7"></i><div><p class="font-bold text-sm">Compra Segura</p><p class="text-xs text-slate-500">Transacciones confiables</p></div></div> </div>
+</section> <!-- DESTACADOS -->
+<section class="max-w-6xl mx-auto px-4 py-4"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span> <h2 class="text-xl font-black">Productos Destacados</h2> </div> <a href="#catalogo" class="text-sm font-bold text-[#0757A6]">Ver catálogo completo →</a> </div> <div id="destacados-list" class="flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+</section> <!-- ASESORÍA (con foto real) -->
+<section class="max-w-6xl mx-auto px-4 py-6"> <div class="rounded-2xl overflow-hidden shadow-xl bg-white grid md:grid-cols-2"> <img src="static/img/fotos/asesoria.jpg" alt="Asesoría farmacéutica" class="w-full h-56 md:h-full object-cover"> </div></section> <!-- MONEDEROS SATURNO (3 niveles) -->
+<section id="monederos" class="max-w-6xl mx-auto px-4 py-6"> <div class="flex items-center gap-2 mb-1"> <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span> <h2 class="text-xl font-black">Monederos Saturno</h2> </div> <p class="text-sm text-slate-500 mb-4">Elige tu nivel y gana recompensas en cada compra</p> <div class="fm-cards-grid">
+      <a href="#" onclick="event.preventDefault(); window.abrirReverso('anillo')" class="fm-tarjeta-link">
+        <img src="static/img/ares/tarjeta-anillo.png" alt="Saturno Anillo" class="fm-tarjeta-img">
+      </a>
+      <a href="#" onclick="event.preventDefault(); window.abrirReverso('tormenta')" class="fm-tarjeta-link">
+        <img src="static/img/ares/tarjeta-tormenta.png" alt="Saturno Tormenta" class="fm-tarjeta-img">
+      </a>
+      <a href="#" onclick="event.preventDefault(); window.abrirReverso('titan')" class="fm-tarjeta-link">
+        <img src="static/img/ares/tarjeta-titan.png" alt="Saturno Titán" class="fm-tarjeta-img">
+      </a>
+    </div>
+
+  <!-- Bloque niveles Saturno (Home) -->
+  <div class="fm-w-home-niveles">
+    <div class="fm-w-nivel-card fm-nivel-anillo" onclick="window.abrirReverso && window.abrirReverso('anillo')">
+      <img src="static/img/ares/tarjeta-anillo.png" alt="Saturno Anillo">
+      <h3>Saturno Anillo</h3>
+      <p class="fm-nivel-mult">1x Multiplicador</p>
+      <ul><li>Descuentos exclusivos</li><li>Promociones especiales</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+    <div class="fm-w-nivel-card fm-nivel-tormenta" onclick="window.abrirReverso && window.abrirReverso('tormenta')">
+      <img src="static/img/ares/tarjeta-tormenta.png" alt="Saturno Tormenta">
+      <h3>Saturno Tormenta</h3>
+      <p class="fm-nivel-mult">1.5x Multiplicador</p>
+      <ul><li>Descuentos premium</li><li>Acceso a eventos VIP</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+    <div class="fm-w-nivel-card fm-nivel-titan" onclick="window.abrirReverso && window.abrirReverso('titan')">
+      <img src="static/img/ares/tarjeta-titan.png" alt="Saturno Titán">
+      <h3>Saturno Titán</h3>
+      <p class="fm-nivel-mult">2x Multiplicador</p>
+      <ul><li>Beneficios ilimitados</li><li>Atención preferencial</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+  </div>
+
+  <!-- Barra de progreso actual (Home) -->
+  <div class="fm-w-progress-box">
+    <div class="fm-w-progress-label"><span>Tu progreso actual</span><span>2,500 / 5,000</span><span>50%</span></div>
+    <div class="fm-w-bar"><div class="fm-w-fill" style="width:50%"></div></div>
+  </div>
+</section> <!-- CATÁLOGO -->
+<section id="catalogo" class="max-w-6xl mx-auto px-4 py-6"> <div class="flex items-center gap-2 mb-1"> <span class="w-1.5 h-6 bg-[#F5B914] rounded"></span> <h2 class="text-xl font-black">Catálogo Nacional</h2> </div> <div class="flex gap-2 mb-4 mt-2"> <input id="search-cat" type="text" placeholder="Buscar medicamentos..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm" /> <button id="btn-buscar" class="btn-blue px-4 py-2 text-sm">Buscar</button> </div> <div id="catalogo-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+</section> <!-- COMPRA SEGURA (con foto real) -->
+<section class="max-w-6xl mx-auto px-4 py-8"> <div class="rounded-2xl overflow-hidden shadow-xl bg-[#092D62] text-white"> <img src="static/img/fotos/compra-segura.jpg" alt="Compra segura" class="w-full h-56 md:h-72 object-cover"> </div></section> <!-- MI CUENTA -->
+ 
+<section id="mi-wallet">
+  <div class="fm-w-header">
+    <div class="fm-w-title">
+      <span class="bar"></span>
+      <div>
+        <h2>Mi Wallet</h2>
+        <p>Tu tarjeta de membresía digital</p>
+      </div>
+    </div>
+    <button class="fm-w-edit">⚙ Editar tarjeta</button>
+  </div>
+
+  <!-- TARJETA PRINCIPAL -->
+  <div class="fm-w-card-main">
+    <div class="fm-w-card-top">
+      <div class="fm-w-avatar">
+        <img src="static/img/fotos/asesoria.jpg" alt="Perfil">
+        <span class="fm-w-cam">📷</span>
+      </div>
+      <div class="fm-w-user">
+        <h3>Juan Pérez García</h3>
+        <span class="fm-w-badge">👑 Saturno Titán</span>
+        <p>No. de Socio<br><strong>FM-00012345</strong></p>
+      </div>
+      <div class="fm-w-qr">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#092D62" stroke-width="3">
+          <rect x="4" y="4" width="18" height="18"/><rect x="42" y="4" width="18" height="18"/><rect x="4" y="42" width="18" height="18"/>
+          <rect x="10" y="10" width="6" height="6" fill="#092D62"/><rect x="48" y="10" width="6" height="6" fill="#092D62"/><rect x="10" y="48" width="6" height="6" fill="#092D62"/>
+          <path d="M28 8h8v8h-8zM28 24h8v8h-8zM40 28h12v8H40zM8 28h12v8H8zM24 40h8v12h-8zM44 44h10v10H44z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="fm-w-card-stats">
+      <div><small>👑 Saturnos</small><strong id="fm-w-sat">8,250</strong></div>
+      <div><small>Tu recompensa</small><strong>8%</strong></div>
+      <div><small>📅 Vigencia</small><strong>12/2026</strong></div>
+    </div>
+
+    <div class="fm-w-progress">
+      <div class="fm-w-progress-label"><span>Meta: 20,000 Saturnos</span><span>67%</span></div>
+      <div class="fm-w-bar"><div class="fm-w-fill" style="width:67%"></div></div>
+    </div>
+  </div>
+
+  <!-- RESUMEN DE COMPRAS -->
+  <div class="fm-w-compras-box">
+    <div class="fm-w-compras-header">
+      <span class="bar"></span>
+      <h3>Resumen de compras</h3>
+    </div>
+    <div class="fm-w-compras-grid">
+      <div class="fm-w-compra-item">
+        <small>Total gastado</small>
+        <strong id="fm-w-total-gastado">$45,320 MXN</strong>
+      </div>
+      <div class="fm-w-compra-item">
+        <small>Compras realizadas</small>
+        <strong id="fm-w-total-compras">12</strong>
+      </div>
+      <div class="fm-w-compra-item">
+        <small>Última compra</small>
+        <strong id="fm-w-ultima-compra">Hoy</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 TARJETAS DE NIVELES -->
+  <div class="fm-w-home-niveles">
+    <div class="fm-w-nivel-card fm-nivel-anillo" onclick="window.abrirReverso && window.abrirReverso('anillo')">
+      <img src="static/img/ares/tarjeta-anillo.png" alt="Saturno Anillo">
+      <h3>Saturno Anillo</h3>
+      <p class="fm-nivel-mult">1x Multiplicador</p>
+      <ul><li>Descuentos exclusivos</li><li>Promociones especiales</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+    <div class="fm-w-nivel-card fm-nivel-tormenta" onclick="window.abrirReverso && window.abrirReverso('tormenta')">
+      <img src="static/img/ares/tarjeta-tormenta.png" alt="Saturno Tormenta">
+      <h3>Saturno Tormenta</h3>
+      <p class="fm-nivel-mult">1.5x Multiplicador</p>
+      <ul><li>Descuentos premium</li><li>Acceso a eventos VIP</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+    <div class="fm-w-nivel-card fm-nivel-titan" onclick="window.abrirReverso && window.abrirReverso('titan')">
+      <img src="static/img/ares/tarjeta-titan.png" alt="Saturno Titán">
+      <h3>Saturno Titán</h3>
+      <p class="fm-nivel-mult">2x Multiplicador</p>
+      <ul><li>Beneficios ilimitados</li><li>Atención preferencial</li></ul>
+      <button class="fm-nivel-btn">Mi progreso ›</button>
+    </div>
+  </div>
+
+  <!-- ACCESOS RÁPIDOS -->
+  <div class="fm-w-actions">
+    <a href="#catalogo" class="fm-w-action"><i data-lucide="gift"></i><span>Mis Recompensas</span></a>
+    <a href="#catalogo" class="fm-w-action"><i data-lucide="star"></i><span>Mis Saturnos</span></a>
+    <a href="#" class="fm-w-action"><i data-lucide="qr-code"></i><span>Mi QR</span></a>
+    <a href="#catalogo" class="fm-w-action"><i data-lucide="ticket-percent"></i><span>Cupones</span></a>
+    <a href="#" class="fm-w-action"><i data-lucide="settings"></i><span>Configuración</span></a>
+  </div>
+
+  <!-- BANNER -->
+  <div class="fm-w-banner">
+    <div>
+      <h3>Descuentos <span>especiales</span></h3>
+      <p>Solo para miembros Saturno</p>
+    </div>
+    <a href="#catalogo">Ver ofertas →</a>
+  </div>
+
+  <!-- PEDIDO RÁPIDO -->
+  <a href="#catalogo" class="fm-w-quick">
+    <div><strong>⚡ Pedido rápido</strong><span>Compra en segundos desde la app</span></div>
+    <span>›</span>
+  </a>
+</section>
+
+<!-- FOOTER --> <footer class="fm-footer-pro">
+  <img src="static/img/ares/meta-ai-logo.png" class="fm-footer-watermark-img" alt="">
+  <div class="fm-footer-inner">
+    <p class="fm-footer-desc">
+      Especialistas en medicamentos biotecnológicos y de alta especialidad médica. Compromiso total con la salud de nuestros pacientes.
+    </p>
+    <div class="fm-footer-contact">
+      <p>Tulancingo, Hidalgo · +52 775 320 024</p>
+      <p>farmaciasmadrid_@outlook.com</p>
+    </div>
+  </div>
+</footer> <!-- NAV INFERIOR -->
+<nav class="fixed bottom-0 inset-x-0 bg-[#092D62] text-white grid grid-cols-5 items-center py-2 z-50 shadow-2xl">
+  <a href="#" onclick="window.volverInicio && window.volverInicio()" class="flex flex-col items-center text-[10px] font-bold text-[#F5B914]">
+    <i data-lucide="home" class="w-5 h-5"></i>Inicio
+  </a>
+  <a href="#catalogo" class="flex flex-col items-center text-[10px]">
+    <i data-lucide="layout-grid" class="w-5 h-5"></i>Catálogo
+  </a>
+  <a href="javascript:void(0)" onclick="window.abrirCarrito && window.abrirCarrito(); return false;" class="flex flex-col items-center text-[10px] relative">
+    <i data-lucide="shopping-cart" class="w-5 h-5"></i>Carrito
+    <span id="carrito-count" class="absolute -top-1 right-1 bg-[#F5B914] text-[#092D62] text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
+  </a>
+  <a href="#asesoria" class="flex flex-col items-center text-[10px]">
+    <i data-lucide="headset" class="w-5 h-5"></i>Asesoría
+  </a>
+  <a href="javascript:void(0)" onclick="window.mostrarWallet && window.mostrarWallet(); return false;" class="flex flex-col items-center text-[10px]">
+    <i data-lucide="wallet" class="w-5 h-5"></i>Mi Wallet
+  </a>
+</nav> <script> lucide.createIcons(); let banners = [], idx = 0; async function initCarousel() { const res = await fetch('banners.json'); banners = await res.json(); const cont = document.getElementById('carousel'); cont.innerHTML = banners.map((b, i) => ` <a href="${b.link || '#'}" class="carousel-slide absolute inset-0 transition-opacity duration-700 ${i===0?'opacity-100':'opacity-0'}"> <img src="${b.imagen}" class="${b.imagen.includes('banner-3') || b.imagen.includes('banner-4') ? 'w-full h-full object-contain bg-[#092D62]' : 'w-full h-full object-cover'}" onerror="this.src='static/img/logos/logo-madrid.png'"> </a>`).join('') + ` <button id="prevBanner" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button> <button id="nextBanner" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button> `; document.getElementById('prevBanner').onclick = () => show((idx - 1 + banners.length) % banners.length); document.getElementById('nextBanner').onclick = () => show((idx + 1) % banners.length); lucide.createIcons(); setInterval(() => show((idx + 1) % banners.length), 20000); } function show(i) { idx = i; document.querySelectorAll('.carousel-slide').forEach((el, k) => { el.classList.toggle('opacity-100', k === i); el.classList.toggle('opacity-0', k !== i); }); } initCarousel(); async function cargarProductos(){ try{ const res = await fetch('/api/productos?limit=20'); const data = await res.json(); const items = data.productos || data.products || data || []; const html = items.map(p=>` <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')"> <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2"> <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'"> </div> <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span> <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p> <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p> <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p> <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1" data-nombre="${p.nombre.replace(/"/g, '&quot;')}" data-precio="${p.precio_venta_mxn||0}" data-principio="${(p.principio_activo||'').replace(/"/g, '&quot;')}" data-img="${p.imagen_principal||''}" onclick="event.stopPropagation(); window.agregarProductoDesdeBtn && window.agregarProductoDesdeBtn(this, event)"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button> </div>`).join(''); document.getElementById('catalogo-list').innerHTML = html; document.getElementById('destacados-list').innerHTML = html; lucide.createIcons(); }catch(e){ console.error(e); } } cargarProductos();
+</script> <script> document.addEventListener('DOMContentLoaded', () => { const btnHeader = document.getElementById('btn-header-search'); const panel = document.getElementById('search-panel'); const panelInput = document.getElementById('search-panel-input'); const panelBtn = document.getElementById('search-panel-btn'); const panelClose = document.getElementById('search-panel-close'); const inputCat = document.getElementById('search-cat'); const btnBuscar = document.getElementById('btn-buscar'); // 1) Botón Buscar del header -> abre/cierra panel y enfoca btnHeader?.addEventListener('click', () => { if (!panel) return; panel.classList.toggle('hidden'); if (!panel.classList.contains('hidden')) panelInput?.focus(); }); // 2) Función de filtrado real desde /api/productos async function filtrar(q) { try { const res = await fetch('/api/productos?limit=100000'); const data = await res.json(); let todos = data.productos || data.products || data || []; // Quitar duplicados por nombre normalizado const vistos = new Set(); todos = todos.filter(p => { const k = (p.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); if (vistos.has(k)) return false; vistos.add(k); return true; }); const normalizar = (t) => (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); function levenshtein(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const dp = Array.from({length: m+1}, () => Array(n+1).fill(0)); for (let i=0;i<=m;i++) dp[i][0]=i; for (let j=0;j<=n;j++) dp[0][j]=j; for (let i=1;i<=m;i++) for (let j=1;j<=n;j++) { dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1] + (a[i-1]===b[j-1]?0:1)); } return dp[m][n]; } const qn = normalizar(q); let resultados = []; if (qn) { resultados = todos.map(prod => { const nombre = normalizar(prod.nombre); const principio = normalizar(prod.principio_activo); const texto = nombre + ' ' + principio; const dist = Math.min( levenshtein(qn, nombre.slice(0, qn.length + 4)), levenshtein(qn, principio.slice(0, qn.length + 4)), texto.includes(qn) ? 0 : 999 ); return { prod, dist }; }) .filter(x => x.dist <= Math.max(3, Math.floor(qn.length / 2))) .sort((a,b) => a.dist - b.dist) .map(x => x.prod); } else { resultados = todos; } const html = resultados.slice(0, 60).map(p => ` <div class="card p-3 flex flex-col min-w-[150px] cursor-pointer" onclick="verFicha('${encodeURIComponent(p.nombre||'')}')"> <div class="bg-slate-50 rounded-lg h-28 flex items-center justify-center mb-2"> <img src="${p.imagen_principal||''}" class="max-h-24 object-contain" onerror="this.src='static/img/logos/logo-madrid.png'"> </div> <span class="pill-green text-[10px] px-2 py-0.5 rounded-full w-max mb-1">En stock</span> <p class="text-xs font-black leading-snug mb-1 line-clamp-2">${p.nombre||''}</p> <p class="text-[10px] text-slate-500 mb-1">${p.principio_activo||''}</p> <p class="text-sm font-black text-[#092D62] mb-2">$${Number(p.precio_venta_mxn||0).toLocaleString('es-MX')} MXN</p> <button class="btn-blue text-xs py-1.5 flex items-center justify-center gap-1" data-nombre="${p.nombre.replace(/"/g, '&quot;')}" data-precio="${p.precio_venta_mxn||0}" data-principio="${(p.principio_activo||'').replace(/"/g, '&quot;')}" data-img="${p.imagen_principal||''}" onclick="event.stopPropagation(); window.agregarProductoDesdeBtn && window.agregarProductoDesdeBtn(this, event)"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>Agregar</button> </div>`).join(''); document.getElementById('catalogo-list').innerHTML = html; document.getElementById('destacados-list').innerHTML = html; // Scroll al catálogo para ver resultados document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }); if (resultados && resultados.length >= 1) verFicha(encodeURIComponent(resultados[0].nombre||'')); if (resultados && resultados.length === 1) verFicha(encodeURIComponent(resultados[0].nombre||'')); lucide.createIcons(); } catch (e) { console.error('Error filtrando', e); }
+} // 3) Buscar desde panel panelBtn?.addEventListener('click', () => filtrar((panelInput?.value || '').trim())); panelInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') filtrar((panelInput?.value || '').trim()); }); panelClose?.addEventListener('click', () => panel?.classList.add('hidden')); // 4) Buscar desde catálogo btnBuscar?.addEventListener('click', () => filtrar((inputCat?.value || '').trim())); inputCat?.addEventListener('keydown', (e) => { if (e.key === 'Enter') filtrar((inputCat?.value || '').trim()); }); });
+</script> <script> window.verFicha = function(nombreEnc) { const nombre = decodeURIComponent(nombreEnc); // Buscar producto en el DOM o por API para llenar el modal fetch(`/api/productos?q=${encodeURIComponent(nombre)}&limit=1`) .then(r => r.json()) .then(data => { const items = data.productos || data.products || data || []; const p = items[0]; if (!p) return; let modal = document.getElementById('ficha-modal'); if (!modal) { modal = document.createElement('div'); modal.id = 'ficha-modal'; modal.className = 'fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4'; modal.innerHTML = ` <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative"> <button onclick="document.getElementById('ficha-modal').remove()" class="absolute top-3 right-3 text-slate-500">✕</button> <h2 class="text-lg font-black mb-2" id="ficha-nombre"></h2> <p class="text-xs text-slate-500 mb-2" id="ficha-principio"></p> <img id="ficha-img" class="w-40 h-40 object-contain mb-3 mx-auto"> <p class="text-lg font-black text-[#092D62] mb-2" id="ficha-precio"></p> <p class="text-sm text-slate-600 mb-4" id="ficha-presentacion"></p> <button class="btn-blue px-4 py-2 w-full">Agregar a cotización</button> </div>`; document.body.appendChild(modal);  } document.getElementById('ficha-nombre').textContent = p.nombre || ''; document.getElementById('ficha-principio').textContent = p.principio_activo || ''; document.getElementById('ficha-img').src = p.imagen_principal || 'static/img/logos/logo-madrid.png'; document.getElementById('ficha-precio').textContent = '$' + Number(p.precio_venta_mxn||0).toLocaleString('es-MX') + ' MXN'; document.getElementById('ficha-presentacion').textContent = p.presentacion || ''; }); };
+</script>  <div class="fixed bottom-20 right-3 flex flex-col gap-2 z-[9999]"> </div> 
+<script id="fm-btn-cuenta-fix">
+(function(){
+  window.mostrarDonaciones = function(){
+    document.body.classList.add('fm-ver-cuenta');
+    document.getElementById('mi-cuenta')?.scrollIntoView({behavior:'smooth'});
+  };
+  window.volverInicio = function(){
+    document.body.classList.remove('fm-ver-cuenta');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    // Botón Inicio de la barra inferior -> quita vista cuenta
+    document.querySelectorAll('nav a').forEach(a => {
+      if ((a.textContent||'').toLowerCase().includes('inicio')) {
+        a.addEventListener('click', (e) => { e.preventDefault(); window.volverInicio(); });
+      }
     });
   });
+})();
 </script>
 
 
 
-<script>
-  window.verFicha = function(nombreEnc) {
-    const nombre = decodeURIComponent(nombreEnc);
-    // Buscar producto en el DOM o por API para llenar el modal
-    fetch(`/api/productos?q=${encodeURIComponent(nombre)}&limit=1`)
-      .then(r => r.json())
-      .then(data => {
-        const items = data.productos || data.products || data || [];
-        const p = items[0];
-        if (!p) return;
-        let modal = document.getElementById('ficha-modal');
-        if (!modal) {
-          modal = document.createElement('div');
-          modal.id = 'ficha-modal';
-          modal.className = 'fixed inset-0 saturn-card saturn-card-dark saturn-card saturn-card-dark bg-black/60 flex items-center justify-center z-50 p-4';
-          modal.innerHTML = `
-            <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative">
-              <button onclick="document.getElementById('ficha-modal').remove()" class="absolute top-3 right-3 text-slate-500">✕</button>
-              <h2 class="text-lg font-black mb-2" id="ficha-nombre"></h2>
-              <p class="text-xs text-slate-500 mb-2" id="ficha-principio"></p>
-              <img id="ficha-img" class="w-40 h-40 object-contain mb-3 mx-auto">
-              <p class="text-lg font-black text-[#092D62] mb-2" id="ficha-precio"></p>
-              <p class="text-sm text-slate-600 mb-4" id="ficha-presentacion"></p>
-              <button class="btn-blue px-4 py-2 w-full">Agregar a cotización</button>
-            </div>`;
-          document.body.appendChild(modal);
-        const waFloat = document.getElementById('wa-float');
-        if (waFloat) {
-          const msg = `Hola, tengo una duda sobre el producto: ${p.nombre || ''}`;
-          waFloat.href = `https://wa.me/527751450221?text=${encodeURIComponent(msg)}`;
-        }
-        }
-        document.getElementById('ficha-nombre').textContent = p.nombre || '';
-        document.getElementById('ficha-principio').textContent = p.principio_activo || '';
-        document.getElementById('ficha-img').src = p.imagen_principal || 'static/img/logos/logo-madrid.png';
-        document.getElementById('ficha-precio').textContent = '$' + Number(p.precio_venta_mxn||0).toLocaleString('es-MX') + ' MXN';
-        document.getElementById('ficha-presentacion').textContent = p.presentacion || '';
+
+
+
+
+<script id="fm-nav-mi-cuenta">
+(function(){
+  function mostrarCuenta(){
+    document.body.classList.add('fm-ver-cuenta');
+    document.getElementById('mi-cuenta')?.scrollIntoView({behavior:'smooth'});
+  }
+  function volverInicio(){
+    document.body.classList.remove('fm-ver-cuenta');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.mostrarDonaciones = window.mostrarDonaciones || mostrarCuenta;
+  window.volverInicio = volverInicio;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('nav a, nav button').forEach(el => {
+      const t = (el.textContent||'').toLowerCase();
+      if (t.includes('mi cuenta')) {
+        el.addEventListener('click', (e) => { e.preventDefault(); mostrarCuenta(); });
+      } else if (t.includes('inicio')) {
+        el.addEventListener('click', (e) => { e.preventDefault(); volverInicio(); });
+      }
+    });
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/static/js/ares.js?ts=1797759814"></script>
+
+<style id="fm-ares-fab-fix">
+  /* Asegura que ARES esté siempre encima de todo y reciba click/touch */
+  #ares-fab{
+    position:fixed!important;
+    right:14px!important;
+    bottom:96px!important;
+    z-index:2147483000!important;
+    pointer-events:auto!important;
+    touch-action:manipulation!important;
+  }
+  #ares-chat-overlay{z-index:2147483001!important}
+</style>
+
+
+
+
+
+
+<script id="fm-reverso-js">
+(function(){
+  const DATA = {
+    anillo: {
+      titulo: 'Saturno Anillo',
+      imagen: 'static/img/ares/tarjeta-anillo.png',
+      foto: 'static/img/fotos/asesoria.jpg',
+      nivel: 'Anillo · Nivel Básico',
+      multiplicador: '1x',
+      beneficio: 'Gana 1 Saturno por cada compra realizada en Farmacias Madrid. Beneficios básicos de membresía.',
+      color: '#092D62'
+    },
+    tormenta: {
+      titulo: 'Saturno Tormenta',
+      imagen: 'static/img/ares/tarjeta-tormenta.png',
+      foto: 'static/img/fotos/compra-segura.jpg',
+      nivel: 'Tormenta · Nivel Avanzado',
+      multiplicador: '1.5x',
+      beneficio: 'Tus Saturnos valen 50% más en cada compra. Acceso a promociones y descuentos especiales.',
+      color: '#b47b00'
+    },
+    titan: {
+      titulo: 'Saturno Titán',
+      imagen: 'static/img/ares/tarjeta-titan.png',
+      foto: 'static/img/fotos/asesoria.jpg',
+      nivel: 'Titán · Nivel Premium',
+      multiplicador: '2x',
+      beneficio: 'Duplica tus Saturnos en cada compra. Atención preferente y beneficios exclusivos de máxima categoría.',
+      color: '#111'
+    }
+  };
+
+  function crearModal(){
+    if (document.getElementById('fm-reverso-overlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'fm-reverso-overlay';
+    ov.innerHTML = `
+      <div class="fm-reverso-card">
+        <div class="fm-reverso-top">
+          <strong id="fm-rev-titulo">Saturno</strong>
+          <button onclick="window.cerrarReverso()">✕</button>
+        </div>
+        <div class="fm-reverso-body">
+          <div class="fm-reverso-stripe"></div>
+          <div class="fm-reverso-sign">FM-00012345 · FIRMA AUTORIZADA</div>
+          <div class="fm-reverso-row">
+            <div class="fm-reverso-field"><small>Nivel</small><strong id="fm-rev-nivel">Anillo</strong></div>
+            <div class="fm-reverso-field"><small>Multiplicador</small><strong id="fm-rev-mult">1x</strong></div>
+          </div>
+          <div class="fm-reverso-qr">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#092D62" stroke-width="2">
+              <rect x="4" y="4" width="18" height="18"/><rect x="42" y="4" width="18" height="18"/><rect x="4" y="42" width="18" height="18"/>
+              <rect x="10" y="10" width="6" height="6" fill="#092D62"/><rect x="48" y="10" width="6" height="6" fill="#092D62"/><rect x="10" y="48" width="6" height="6" fill="#092D62"/>
+              <path d="M28 8h8v8h-8zM28 24h8v8h-8zM40 28h12v8H40zM8 28h12v8H8zM24 40h8v12h-8zM44 44h10v10H44z"/>
+            </svg>
+            <div>
+              <strong>Mi QR de socio</strong>
+              <span>Preséntalo en tienda para acumular Saturnos.</span>
+            </div>
+          </div>
+          <div class="fm-reverso-beneficios">
+            <strong>Beneficios de tu membresía</strong>
+            <span id="fm-rev-beneficio"></span>
+          </div>
+          <div class="fm-reverso-foto"><img id="fm-rev-foto" src="" alt="Farmacias Madrid"></div>
+        </div>
+      </div>`;
+    ov.addEventListener('click', (e)=>{ if (e.target === ov) window.cerrarReverso(); });
+    document.body.appendChild(ov);
+  }
+
+  window.abrirReverso = function(tipo){
+    crearModal();
+    const d = DATA[tipo] || DATA.anillo;
+    document.getElementById('fm-rev-titulo').textContent = d.titulo;
+    document.getElementById('fm-rev-nivel').textContent = d.nivel;
+    document.getElementById('fm-rev-mult').textContent = d.multiplicador;
+    document.getElementById('fm-rev-beneficio').textContent = d.beneficio;
+    document.getElementById('fm-rev-foto').src = d.foto;
+    document.getElementById('fm-reverso-overlay').classList.add('open');
+  };
+  window.cerrarReverso = function(){
+    document.getElementById('fm-reverso-overlay')?.classList.remove('open');
+  };
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script id="fm-wallet-nav-unico">
+(function(){
+  window.mostrarWallet = function(){
+    document.body.classList.add('fm-ver-wallet');
+    document.body.classList.remove('fm-ver-cuenta');
+    window.scrollTo({top:0, behavior:'instant'});
+  };
+  window.volverInicio = function(){
+    document.body.classList.remove('fm-ver-wallet','fm-ver-cuenta');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('nav a, nav button').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      if (t.includes('mi wallet')) {
+        el.addEventListener('click', (e)=>{ e.preventDefault(); window.mostrarWallet(); });
+      } else if (t.includes('inicio')) {
+        el.addEventListener('click', (e)=>{ e.preventDefault(); window.volverInicio(); });
+      }
+    });
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+<script id="fm-reverso-backend-js">
+(function(){
+  const IMG = {
+    anillo: 'static/img/ares/reverso-anillo.png',
+    tormenta: 'static/img/ares/reverso-tormenta.png',
+    titan: 'static/img/ares/reverso-titan.png'
+  };
+  const AVATARES = {
+    anillo: 'static/img/fotos/asesoria.jpg',
+    tormenta: 'static/img/fotos/compra-segura.jpg',
+    titan: 'static/img/ares/01_reposo.png'
+  };
+
+  function crearModal(){
+    if (document.getElementById('fm-reverso-overlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'fm-reverso-overlay';
+    ov.innerHTML = `
+      <div class="fm-reverso-card">
+        <div class="fm-reverso-top">
+          <strong id="fm-rev-titulo">Reverso</strong>
+          <button onclick="window.cerrarReverso()">✕</button>
+        </div>
+        <div class="fm-reverso-body">
+          <div class="fm-reverso-foto">
+            <img id="fm-rev-img" src="" alt="Reverso de tarjeta">
+          </div>
+          <div class="fm-reverso-avatar-row">
+            <img id="fm-rev-avatar" src="" alt="Avatar">
+            <div>
+              <strong id="fm-rev-nombre"></strong>
+              <span id="fm-rev-socio"></span>
+            </div>
+          </div>
+          <div class="fm-reverso-overlay-data">
+            <div class="fm-reverso-field"><small>Nivel</small><strong id="fm-rev-nivel"></strong></div>
+            <div class="fm-reverso-field"><small>No. Socio</small><strong id="fm-rev-socio2"></strong></div>
+            <div class="fm-reverso-field"><small>Saturnos</small><strong id="fm-rev-saturnos"></strong></div>
+            <div class="fm-reverso-field"><small>Multiplicador</small><strong id="fm-rev-mult"></strong></div>
+            <div class="fm-reverso-field"><small>Vigencia</small><strong id="fm-rev-vigencia"></strong></div>
+            <div class="fm-reverso-field"><small>Código interno</small><strong id="fm-rev-qr-payload"></strong></div>
+          </div>
+          <div class="fm-reverso-beneficios">
+            <strong>Beneficios de tu membresía</strong>
+            <span id="fm-rev-beneficio"></span>
+          </div>
+        </div>
+      </div>`;
+    ov.addEventListener('click', (e)=>{ if (e.target === ov) window.cerrarReverso(); });
+    document.body.appendChild(ov);
+  }
+
+  const BENEFICIOS = {
+    anillo: 'Gana 1 Saturno por compra y accede a descuentos exclusivos y promociones especiales.',
+    tormenta: 'Tus Saturnos valen 50% más en cada compra y accedes a descuentos premium y eventos VIP.',
+    titan: 'Duplica tus Saturnos en cada compra, beneficios ilimitados y atención preferencial.'
+  };
+
+  window.abrirReverso = async function(tipo){
+    crearModal();
+    const img = IMG[tipo] || IMG.anillo;
+    const avatar = AVATARES[tipo] || AVATARES.anillo;
+    document.getElementById('fm-rev-img').src = img;
+    document.getElementById('fm-rev-avatar').src = avatar;
+    document.getElementById('fm-rev-beneficio').textContent = BENEFICIOS[tipo] || BENEFICIOS.anillo;
+
+    const uid = (window.getUsuarioId && window.getUsuarioId()) || localStorage.getItem('usuario_id') || 'demo';
+    try {
+      const r = await fetch('/api/ares/tarjeta/' + tipo + '?usuario_id=' + encodeURIComponent(uid));
+      const d = await r.json();
+      document.getElementById('fm-rev-titulo').textContent = (d.nivel || 'Saturno') + ' · Reverso';
+      document.getElementById('fm-rev-nombre').textContent = d.nombre_titular || 'Socio';
+      document.getElementById('fm-rev-socio').textContent = d.no_socio || '';
+      document.getElementById('fm-rev-nivel').textContent = d.nivel || '';
+      document.getElementById('fm-rev-socio2').textContent = d.no_socio || '';
+      document.getElementById('fm-rev-saturnos').textContent = (d.saturnos ?? 0).toLocaleString('es-MX');
+      document.getElementById('fm-rev-mult').textContent = d.multiplicador || '';
+      document.getElementById('fm-rev-vigencia').textContent = d.vigencia || '';
+      document.getElementById('fm-rev-qr-payload').textContent = d.qr_payload || '';
+    } catch (e) {
+      console.warn('No se pudo cargar la tarjeta del backend:', e);
+    }
+
+    document.getElementById('fm-reverso-overlay').classList.add('open');
+  };
+
+  window.cerrarReverso = function(){
+    document.getElementById('fm-reverso-overlay')?.classList.remove('open');
+  };
+})();
+</script>
+
+
+<script id="fm-usuario-dinamico">
+(function(){
+  function getUid(){
+    return localStorage.getItem('usuario_id') || 'demo';
+  }
+
+  async function asegurar(){
+    try {
+      await fetch('/api/auth/asegurar-usuario', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ usuario_id: getUid() })
       });
-  };
+    } catch(e) { console.warn('asegurar usuario:', e); }
+  }
+
+  async function pintarWallet(){
+    const uid = getUid();
+    try {
+      const rw = await fetch('/api/ares/wallet?usuario_id=' + encodeURIComponent(uid));
+      const w = await rw.json();
+
+      // Tarjeta principal
+      const satEl = document.getElementById('fm-w-sat');
+      if (satEl) satEl.textContent = (w.saturnos ?? 0).toLocaleString('es-MX');
+
+      const nivel = w.nivel || 'Anillo';
+      const badge = document.querySelector('.fm-w-badge');
+      if (badge) badge.textContent = '👑 Saturno ' + nivel;
+
+      const rt = await fetch('/api/ares/tarjeta/' + nivel.toLowerCase().replace('saturno ','') + '?usuario_id=' + encodeURIComponent(uid));
+      if (rt.ok) {
+        const t = await rt.json();
+        const nameEl = document.querySelector('.fm-w-user h3');
+        if (nameEl && t.nombre_titular) nameEl.textContent = t.nombre_titular;
+        const socioEl = document.querySelector('.fm-w-user p strong');
+        if (socioEl && t.no_socio) socioEl.textContent = t.no_socio;
+        const qrPayloadEl = document.getElementById('fm-rev-qr-payload');
+        if (qrPayloadEl && t.qr_payload) qrPayloadEl.textContent = t.qr_payload;
+      }
+    } catch(e) { console.warn('wallet dinámico:', e); }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await asegurar();
+    pintarWallet();
+  });
+})();
 </script>
 
 
-<div class="fixed bottom-24 right-4 flex flex-col gap-3 z-[9999]">
-  
-  
-</div>
 
 
-<script>
-  window.verCarrito = function() {
-    const carrito = JSON.parse(localStorage.getItem('carrito_madrid') || '[]');
-    alert('Productos en carrito: ' + (carrito.length ? carrito.join(', ') : 'vacío'));
+
+<script id="fm-wallet-compras-sync">
+(function(){
+  function getUid(){ return localStorage.getItem('usuario_id') || 'demo'; }
+
+  window.pintarComprasWallet = async function(){
+    try {
+      const r = await fetch('/api/carrito/historial?usuario_id=' + encodeURIComponent(getUid()));
+      const d = await r.json();
+      const pedidos = d.pedidos || [];
+      const total = pedidos.reduce((a,p)=>a + Number(p.total||0), 0);
+      const compras = pedidos.length;
+      const ultima = pedidos[0]?.created_at ? new Date(pedidos[0].created_at).toLocaleDateString('es-MX') : '—';
+      const tEl = document.getElementById('fm-w-total-gastado');
+      const cEl = document.getElementById('fm-w-total-compras');
+      const uEl = document.getElementById('fm-w-ultima-compra');
+      if (tEl) tEl.textContent = '$' + total.toLocaleString('es-MX') + ' MXN';
+      if (cEl) cEl.textContent = compras;
+      if (uEl) uEl.textContent = ultima;
+    } catch(e) { console.warn('compras wallet:', e); }
   };
+
+  document.addEventListener('DOMContentLoaded', () => { window.pintarComprasWallet(); });
+})();
 </script>
 
 
-<div class="fixed bottom-20 right-3 flex flex-col gap-2 z-[9999]">
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+<script id="fm-ares-drag-fix-js">
+(function(){
+  function initDrag(){
+    const fab = document.getElementById('ares-fab');
+    if (!fab || fab.dataset.dragFix) return;
+    fab.dataset.dragFix = '1';
+
+    // Restaurar última posición
+    try {
+      const saved = JSON.parse(localStorage.getItem('ares_fab_pos') || 'null');
+      if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+        fab.style.left = saved.x + 'px';
+        fab.style.top = saved.y + 'px';
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+      }
+    } catch(e){}
+
+    let dragging = false, moved = false;
+    let startX = 0, startY = 0, origX = 0, origY = 0;
+
+    function start(e){
+      const p = e.touches ? e.touches[0] : e;
+      dragging = true; moved = false;
+      const r = fab.getBoundingClientRect();
+      startX = p.clientX; startY = p.clientY;
+      origX = r.left; origY = r.top;
+      fab.classList.add('dragging');
+    }
+    function move(e){
+      if (!dragging) return;
+      const p = e.touches ? e.touches[0] : e;
+      const dx = p.clientX - startX;
+      const dy = p.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      const nx = Math.max(6, Math.min(window.innerWidth - fab.offsetWidth - 6, origX + dx));
+      const ny = Math.max(6, Math.min(window.innerHeight - fab.offsetHeight - 6, origY + dy));
+      fab.style.left = nx + 'px';
+      fab.style.top = ny + 'px';
+      fab.style.right = 'auto';
+      fab.style.bottom = 'auto';
+      if (e.cancelable) e.preventDefault();
+    }
+    function end(){
+      if (!dragging) return;
+      dragging = false;
+      fab.classList.remove('dragging');
+      if (moved) {
+        const r = fab.getBoundingClientRect();
+        localStorage.setItem('ares_fab_pos', JSON.stringify({x:r.left, y:r.top}));
+        fab.dataset.justDragged = '1';
+        setTimeout(()=>{ fab.dataset.justDragged = '0'; }, 50);
+      }
+    }
+
+    fab.addEventListener('touchstart', start, {passive:true});
+    fab.addEventListener('touchmove', move, {passive:false});
+    fab.addEventListener('touchend', end);
+    fab.addEventListener('mousedown', start);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(initDrag, 300);
+    setTimeout(initDrag, 900);
+  });
+  window.addEventListener('load', () => setTimeout(initDrag, 300));
+})();
+</script>
+
+
+<script id="fm-carrito-super-js">
+(function(){
+  function getUid(){ return localStorage.getItem('usuario_id') || 'demo'; }
+  function claveCarrito(){ return 'carrito_' + getUid(); }
+  function leerCarrito(){ try { return JSON.parse(localStorage.getItem(claveCarrito()) || '[]'); } catch(e){ return []; } }
+  function guardarCarrito(c){ localStorage.setItem(claveCarrito(), JSON.stringify(c)); }
+  function contarCarrito(){ return leerCarrito().reduce((a,i)=>a + Number(i.cantidad||1), 0); }
+
+  function sonidoAgregar(){
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(880, ctx.currentTime);
+      o.frequency.setValueAtTime(1320, ctx.currentTime + 0.08);
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.28);
+    } catch(e) {}
+  }
+
+  function toast(msg){
+    let c = document.getElementById('fm-toast-container');
+    if (!c) { c = document.createElement('div'); c.id = 'fm-toast-container'; document.body.appendChild(c); }
+    const t = document.createElement('div');
+    t.className = 'fm-toast';
+    t.innerHTML = '<span class="check">✓</span>' + msg;
+    c.appendChild(t);
+    setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),320); }, 1600);
+  }
+
+  window.agregarAlCarrito = function(prod){
+    const c = leerCarrito();
+    const found = c.find(x => x.nombre === prod.nombre);
+    if (found) found.cantidad += 1; else c.push({ ...prod, cantidad: 1 });
+    guardarCarrito(c);
+    actualizarBadge();
+    sonidoAgregar();
+    toast('Agregado: ' + prod.nombre);
+  };
+
+  window.agregarProductoDesdeBtn = function(btn, ev){
+    if (ev) ev.stopPropagation();
+    const nombre = btn.getAttribute('data-nombre') || 'Producto';
+    const precio = parseFloat(btn.getAttribute('data-precio') || '0') || 0;
+    const principio = btn.getAttribute('data-principio') || '';
+    const imagen = btn.getAttribute('data-img') || '';
+    window.agregarAlCarrito({ nombre, principio_activo: principio, precio_unitario: precio, imagen, cantidad: 1 });
+  };
+
+  function actualizarBadge(){
+    const n = contarCarrito();
+    const el = document.getElementById('carrito-count');
+    if (el) el.textContent = n;
+  }
+
+  window.abrirCarrito = function(){
+    document.body.classList.add('fm-ver-carrito');
+    renderCarrito();
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  window.cerrarCarrito = function(){
+    document.body.classList.remove('fm-ver-carrito');
+  };
+
+  async function obtenerNivelMultiplicador(){
+    try {
+      const r = await fetch('/api/ares/wallet?usuario_id=' + encodeURIComponent(getUid()));
+      const w = await r.json();
+      const nivel = (w.nivel || 'Anillo').toLowerCase();
+      const mult = nivel.includes('titan') || nivel.includes('titán') ? 2 : (nivel.includes('tormenta') ? 1.5 : 1);
+      return { nivel: w.nivel || 'Anillo', mult };
+    } catch(e) { return { nivel: 'Anillo', mult: 1 }; }
+  }
+
+  async function renderCarrito(){
+    let scr = document.getElementById('fm-carrito-screen');
+    if (!scr) {
+      scr = document.createElement('div');
+      scr.id = 'fm-carrito-screen';
+      scr.innerHTML = `
+        <div class="fm-cart-header">
+          <h2>🛒 Mi Carrito</h2>
+          <button onclick="window.cerrarCarrito()">← Volver</button>
+        </div>
+        <div id="fm-cart-content"></div>`;
+      document.body.appendChild(scr);
+    }
+    const cont = document.getElementById('fm-cart-content');
+    const c = leerCarrito();
+    if (!c.length) {
+      cont.innerHTML = '<div class="fm-cart-empty">Tu carrito está vacío.<br>Agrega medicamentos desde el catálogo.</div>';
+      return;
+    }
+    const { nivel, mult } = await obtenerNivelMultiplicador();
+    const itemsHtml = c.map((it, idx) => `
+      <div class="fm-cart-item">
+        <img src="${it.imagen || 'static/img/logos/logo-madrid.png'}" alt="${it.nombre}" onerror="this.src='static/img/logos/logo-madrid.png'">
+        <div class="info">
+          <h3>${it.nombre}</h3>
+          <p>${it.principio_activo || ''}</p>
+          <div class="price">$${Number(it.precio_unitario||0).toLocaleString('es-MX')} MXN</div>
+          <div class="qty">
+            <button onclick="window.cambiarCantidad(${idx}, -1)">−</button>
+            <span>${it.cantidad}</span>
+            <button onclick="window.cambiarCantidad(${idx}, 1)">+</button>
+          </div>
+        </div>
+        <button class="remove" onclick="window.quitarDelCarrito(${idx})">Quitar</button>
+      </div>
+    `).join('');
+    const total = c.reduce((a,i)=>a + Number(i.precio_unitario||0)*Number(i.cantidad||1), 0);
+    const saturnosBase = Math.floor(total / 100);
+    const saturnosGanados = Math.round(saturnosBase * mult);
+    cont.innerHTML = `
+      <div class="fm-cart-items">${itemsHtml}</div>
+      <div class="fm-cart-summary">
+        <div class="fm-cart-summary-card">
+          <div class="fm-cart-row"><span>Subtotal</span><span>$${total.toLocaleString('es-MX')} MXN</span></div>
+          <div class="fm-cart-row"><span>Saturnos a acumular</span><span>+${saturnosGanados.toLocaleString('es-MX')} (${nivel} · ${mult}x)</span></div>
+          <div class="fm-cart-row total"><span>Total</span><span>$${total.toLocaleString('es-MX')} MXN</span></div>
+          <button class="fm-cart-confirm" onclick="window.confirmarCompraCarrito()">Confirmar compra</button>
+        </div>
+      </div>`;
+  }
+
+  window.cambiarCantidad = function(idx, delta){
+    const c = leerCarrito();
+    c[idx].cantidad = Math.max(1, (c[idx].cantidad||1) + delta);
+    guardarCarrito(c); actualizarBadge(); renderCarrito();
+  };
+  window.quitarDelCarrito = function(idx){
+    const c = leerCarrito();
+    c.splice(idx, 1);
+    guardarCarrito(c); actualizarBadge(); renderCarrito();
+  };
+
+window.confirmarCompraCarrito = async function(){
+    const c = leerCarrito();
+    if (!c.length) { toast('Tu carrito está vacío'); return; }
+    try {
+      const res = await fetch('/api/carrito/confirmar', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ usuario_id: getUid(), items: c })
+      });
+      const d = await res.json();
+      if (!res.ok || !d.ok) {
+        toast('Error: ' + (d.error || 'No se pudo confirmar'));
+        return;
+      }
+      localStorage.removeItem(claveCarrito());
+      actualizarBadge();
+      const cont = document.getElementById('fm-cart-content');
+      if (cont) {
+        cont.innerHTML = `
+          <div class="fm-cart-success">
+            <div class="fm-cart-success-icon">✅</div>
+            <h2>¡Compra confirmada!</h2>
+            <p>Tu pedido <strong>#${d.pedido_id}</strong> fue registrado con éxito.</p>
+            <div class="fm-cart-success-box">
+              <div><small>Total</small><strong>$${Number(d.total).toLocaleString('es-MX')} MXN</strong></div>
+              <div><small>Saturnos ganados</small><strong>+${Number(d.saturnos_ganados).toLocaleString('es-MX')}</strong></div>
+              <div><small>Multiplicador</small><strong>${d.multiplicador}x</strong></div>
+            </div>
+            <div class="fm-cart-success-actions">
+              <button onclick="window.cerrarCarrito(); window.mostrarWallet && window.mostrarWallet();" class="fm-btn-primary">Ver mi Wallet</button>
+              <button onclick="window.cerrarCarrito(); window.volverInicio && window.volverInicio();" class="fm-btn-secondary">Seguir comprando</button>
+            </div>
+          </div>`;
+      }
+      if (window.pintarWallet) window.pintarWallet();
+      if (window.pintarComprasWallet) window.pintarComprasWallet();
+    } catch(e) {
+      toast('Error de conexión: ' + e.message);
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', actualizarBadge);
+})();
+</script>
+
+<button id="fm-scanner-fab" title="Escanear código de barras" onclick="window.abrirScanner()">📷</button>
+
+<div id="fm-scanner-modal">
+  <div id="fm-scanner-video-wrap">
+    <video id="fm-scanner-video" playsinline muted></video>
+    <div id="fm-scanner-frame"></div>
+  </div>
+  <div id="fm-scanner-status">Apunta al código de barras…</div>
+  <button id="fm-scanner-close" onclick="window.cerrarScanner()">Cerrar</button>
 </div>
+<script id="fm-scanner-js">
+(function(){
+  let stream = null;
+  let detector = null;
+  let rafId = null;
+  let ultimoCodigo = null;
+  let ultimoTs = 0;
 
+  function scannerToast(msg){
+    const t = document.createElement('div');
+    t.className = 'fm-toast-scanner';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(), 2200);
+  }
 
-<div id="flotantes" class="fixed bottom-20 right-3 flex flex-col gap-2 z-[9999]">
-  <a id="wa-float" href="https://wa.me/527751450221?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20medicamento." target="_blank" title="Habla con un agente"
-     class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg ring-2 ring-white hover:scale-105 transition">
-    <i data-lucide="message-circle" class="w-6 h-6"></i>
-  </a>
-  <button onclick="verCarrito()"
-          class="w-12 h-12 rounded-full bg-[#092D62] text-white flex items-center justify-center shadow-lg ring-2 ring-white relative hover:scale-105 transition">
-    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
-    <span id="carrito-count" class="absolute -top-1 -right-1 bg-[#F5B914] text-[#092D62] text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center">0</span>
-  </button>
-</div>
+  function setStatus(txt){
+    const el = document.getElementById('fm-scanner-status');
+    if (el) el.textContent = txt;
+  }
 
+  async function procesarCodigo(codigo){
+    const ahora = Date.now();
+    if (codigo === ultimoCodigo && ahora - ultimoTs < 2500) return;
+    ultimoCodigo = codigo; ultimoTs = ahora;
 
+    setStatus('Buscando ' + codigo + '…');
+    try {
+      const r = await fetch('/api/productos/buscar-codigo?codigo=' + encodeURIComponent(codigo));
+      const d = await r.json();
+      if (!d.ok) {
+        setStatus('❌ No encontrado: ' + codigo);
+        scannerToast('Producto no encontrado');
+        return;
+      }
+      const p = d.producto;
+      window.agregarAlCarrito({
+        nombre: p.nombre,
+        principio_activo: p.principio_activo,
+        precio_unitario: Number(p.precio_unitario) || 0,
+        imagen: p.imagen,
+        cantidad: 1
+      });
+      setStatus('✅ Agregado: ' + p.nombre);
+      scannerToast('Agregado: ' + p.nombre);
+      if (navigator.vibrate) navigator.vibrate(120);
+    } catch(e){
+      setStatus('Error de red');
+    }
+  }
 
+  async function loopDeteccion(){
+    if (!detector || !stream) return;
+    try {
+      const video = document.getElementById('fm-scanner-video');
+      const codes = await detector.detect(video);
+      if (codes && codes.length) {
+        const codigo = codes[0].rawValue;
+        if (codigo) { console.log('[scanner] código:', codigo); await procesarCodigo(codigo); }
+      }
+    } catch(e){}
+    rafId = requestAnimationFrame(loopDeteccion);
+  }
+
+  window.abrirScanner = async function(){
+    const modal = document.getElementById('fm-scanner-modal');
+    if (!modal) return;
+    modal.classList.add('open');
+    setStatus('Iniciando cámara…');
+
+    if (!('BarcodeDetector' in window)) {
+      setStatus('⚠️ Este navegador no soporta BarcodeDetector');
+      scannerToast('Scanner no soportado');
+      return;
+    }
+    try {
+      detector = new BarcodeDetector({ formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code'] });
+    } catch(e) {
+      detector = new BarcodeDetector();
+    }
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } }, audio: false
+      });
+      const video = document.getElementById('fm-scanner-video');
+      video.srcObject = stream;
+      await video.play();
+      setStatus('Apunta al código de barras…');
+      rafId = requestAnimationFrame(loopDeteccion);
+    } catch(e) {
+      setStatus('❌ No se pudo abrir la cámara: ' + e.message);
+    }
+  };
+
+  window.cerrarScanner = function(){
+    const modal = document.getElementById('fm-scanner-modal');
+    if (modal) modal.classList.remove('open');
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+    const video = document.getElementById('fm-scanner-video');
+    if (video) video.srcObject = null;
+    ultimoCodigo = null;
+  };
+})();
+</script>
+
+<script id="fm-promo-3x2-badge">
+(function(){
+  function pintarBadges(){
+    document.querySelectorAll('.producto-card, .product-card, [data-id-producto]').forEach(card => {
+      const promo = card.getAttribute('data-promo-3x2');
+      if (promo === '1' && !card.querySelector('.fm-badge-3x2')) {
+        const b = document.createElement('span');
+        b.className = 'fm-badge-3x2';
+        b.textContent = '3x2';
+        b.style.cssText = 'position:absolute;top:8px;right:8px;background:#EF4444;color:#fff;font-weight:900;font-size:11px;padding:3px 8px;border-radius:999px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.2)';
+        if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+        card.appendChild(b);
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', pintarBadges);
+  setTimeout(pintarBadges, 1500);
+})();
+</script>
 
 </body>
 </html>
